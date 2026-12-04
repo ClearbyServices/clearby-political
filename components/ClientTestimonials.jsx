@@ -1,29 +1,101 @@
 'use client';
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+
+const INITIAL_DELAY_MS = 500;
+const AUTO_SCROLL_INTERVAL_MS = 1400;
+const MANUAL_PAUSE_MS = 2200;
 
 export const ClientTestimonials = ({ testimonials = [] }) => {
   const [active, setActive] = useState(0);
   const [failedImages, setFailedImages] = useState({});
+  const [isPaused, setIsPaused] = useState(false);
+  const [manualCooldown, setManualCooldown] = useState(false);
+
+  const scrollWrapRef = useRef(null);
   const cardRefs = useRef([]);
+  const hasMounted = useRef(false);
+  const cooldownTimerRef = useRef(null);
+
+  const triggerManualCooldown = useCallback(() => {
+    setManualCooldown(true);
+    if (cooldownTimerRef.current) {
+      clearTimeout(cooldownTimerRef.current);
+    }
+    cooldownTimerRef.current = setTimeout(() => {
+      setManualCooldown(false);
+    }, MANUAL_PAUSE_MS);
+  }, []);
 
   useEffect(() => {
-    const el = cardRefs.current[active];
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    return () => {
+      if (cooldownTimerRef.current) {
+        clearTimeout(cooldownTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return;
     }
+
+    const frameId = requestAnimationFrame(() => {
+      const wrap = scrollWrapRef.current;
+      const card = cardRefs.current[active];
+      if (!wrap || !card) return;
+
+      const targetLeft =
+        card.offsetLeft - wrap.clientWidth / 2 + card.clientWidth / 2;
+      const maxScrollLeft = Math.max(0, wrap.scrollWidth - wrap.clientWidth);
+      const clampedLeft = Math.min(Math.max(0, targetLeft), maxScrollLeft);
+
+      wrap.scrollTo({
+        left: clampedLeft,
+        behavior: "smooth",
+      });
+    });
+
+    return () => cancelAnimationFrame(frameId);
   }, [active]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (!testimonials.length) return;
+    triggerManualCooldown();
     setActive((prev) => (prev + 1) % testimonials.length);
-  };
+  }, [testimonials.length, triggerManualCooldown]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (!testimonials.length) return;
+    triggerManualCooldown();
     setActive((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+  }, [testimonials.length, triggerManualCooldown]);
+
+  const handleSelectCard = useCallback(
+    (index) => {
+      triggerManualCooldown();
+      setActive(index);
+    },
+    [triggerManualCooldown]
+  );
+
+  useEffect(() => {
+    if (!testimonials.length || isPaused || manualCooldown) return;
+
+    let intervalId = null;
+    const startTimer = setTimeout(() => {
+      intervalId = setInterval(() => {
+        setActive((prev) => (prev + 1) % testimonials.length);
+      }, AUTO_SCROLL_INTERVAL_MS);
+    }, INITIAL_DELAY_MS);
+
+    return () => {
+      clearTimeout(startTimer);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [testimonials.length, isPaused, manualCooldown]);
 
   const handleImageError = (index) => {
     setFailedImages((prev) => ({ ...prev, [index]: true }));
@@ -38,7 +110,14 @@ export const ClientTestimonials = ({ testimonials = [] }) => {
         </p>
       </div>
 
-      <div className="clients-scroll-wrap no-scrollbar">
+      <div
+        ref={scrollWrapRef}
+        className="clients-scroll-wrap no-scrollbar"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
+      >
         <div className="clients-track">
           {testimonials.map((testimonial, index) => {
             const isActive = active === index;
@@ -50,7 +129,7 @@ export const ClientTestimonials = ({ testimonials = [] }) => {
                 ref={(node) => {
                   cardRefs.current[index] = node;
                 }}
-                onClick={() => setActive(index)}
+                onClick={() => handleSelectCard(index)}
                 className={`client-slide-card ${isActive ? "is-active" : ""}`}
                 layout
               >
@@ -67,6 +146,8 @@ export const ClientTestimonials = ({ testimonials = [] }) => {
                     </div>
                   )}
                 </div>
+
+                <div className="client-scrim" aria-hidden="true" />
 
                 <div className="client-meta">
                   <h3>{testimonial.name}</h3>

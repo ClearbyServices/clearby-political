@@ -1,30 +1,217 @@
 'use client';
 
-import { useState } from "react";
-import { ChevronDown, Menu, X, PhoneCall, ArrowRight, Megaphone, MonitorSmartphone, PenTool, CheckCircle2, ExternalLink } from "lucide-react";
-import { CONTACT, NAV, SERVICES } from '../app/data';
+import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
+import {
+  ChevronDown,
+  Menu,
+  X,
+  PhoneCall,
+  ArrowRight,
+  Megaphone,
+  MonitorSmartphone,
+  PenTool,
+  Printer,
+  Compass,
+  CheckCircle2,
+  ExternalLink,
+} from 'lucide-react';
+import { CONTACT } from '../app/data';
+import { getSupabaseBrowserClient } from '../lib/supabase';
+
+const FALLBACK_HUBS = [
+  {
+    slug: 'political-advertising',
+    name: 'Political Advertising',
+    services: [
+      {
+        slug: 'political-advertising-strategy',
+        name: 'Political Advertising Strategy',
+        short_description: 'Written plan linking voter research to message, media mix, budget and calendar.',
+      },
+      {
+        slug: 'election-advertising',
+        name: 'Election Advertising',
+        short_description: 'Creatives, media buying, MCMC approvals and compliance log.',
+      },
+      {
+        slug: 'google-ads-political-campaigns',
+        name: 'Google Ads for Political Campaigns',
+        short_description: 'Search, YouTube and Display ads with verification and pre-certification.',
+      },
+      {
+        slug: 'facebook-ads-political-campaigns',
+        name: 'Facebook & Instagram Ads',
+        short_description: 'Meta ads with authorisation, Paid for by disclaimers and MCMC approvals.',
+      },
+      {
+        slug: 'led-van-advertising',
+        name: 'LED Van Advertising',
+        short_description: 'Mobile LED screen vans with route planning, GPS tracking and proof of play.',
+      },
+      {
+        slug: 'political-website-development',
+        name: 'Political Website Development',
+        short_description: 'Mobile-first multilingual campaign website with volunteer and grievance forms.',
+      },
+    ],
+  },
+  {
+    slug: 'election-campaign-management',
+    name: 'Election Campaign Management',
+    services: [
+      {
+        slug: 'political-survey-opinion-research',
+        name: 'Political Survey & Opinion Research',
+        short_description: 'Full constituency surveys, vote-intent studies and booth-cluster analysis.',
+      },
+      {
+        slug: 'booth-voter-management',
+        name: 'Booth & Voter Management',
+        short_description: 'Booth mapping, team formation, voter list management and worker training.',
+      },
+      {
+        slug: 'social-media-war-room',
+        name: 'Social Media War Room',
+        short_description: 'Monitoring, triage, fact-checked rapid response and daily reporting.',
+      },
+      {
+        slug: 'political-pr-image-building',
+        name: 'Image Building & Political PR',
+        short_description: 'Perception audit, leader positioning, media relations and speech coaching.',
+      },
+      {
+        slug: 'election-management-software',
+        name: 'Election Management Software',
+        short_description: 'Voter and booth database, team task management, field app and dashboards.',
+      },
+      {
+        slug: 'door-to-door-management',
+        name: 'Door to Door Management',
+        short_description: 'Area prioritisation, volunteer routes, scripts and grievance follow-up.',
+      },
+    ],
+  },
+  {
+    slug: 'digital-political-campaigns',
+    name: 'Digital Political Campaigns',
+    services: [
+      {
+        slug: 'whatsapp-political-campaigns',
+        name: 'WhatsApp Political Campaigns',
+        short_description: 'Opt-in supporter networks, volunteer-led groups and verified content packs.',
+      },
+      {
+        slug: 'political-ai-voice-video-production',
+        name: 'AI Voice & Video Production',
+        short_description: 'Campaign videos, multilingual dubbing with consent, explainers and subtitles.',
+      },
+      {
+        slug: 'political-party-anthem-song-production',
+        name: 'Political Party Anthem & Songs',
+        short_description: 'Original anthems, campaign songs, jingles, recording and rights paperwork.',
+      },
+      {
+        slug: 'political-candidate-biography-documentary',
+        name: 'Candidate Biography & Documentary',
+        short_description: 'Verified biographies, press kits, short films and documentaries.',
+      },
+    ],
+  },
+  {
+    slug: 'election-campaign-printing',
+    name: 'Election Campaign Printing',
+    services: [
+      {
+        slug: 'vision-document-printing',
+        name: 'Vision Document Printing',
+        short_description: 'Structure, layout, translation, proofing and printing of vision documents.',
+      },
+      {
+        slug: 'voter-slip-printer',
+        name: 'Voter Slip Printer',
+        short_description: 'Unofficial voter slips printed from roll data, sorted and bundled by booth.',
+      },
+    ],
+  },
+];
 
 export default function Header({ onContactClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openSection, setOpenSection] = useState(null);
+  const [hubs, setHubs] = useState(FALLBACK_HUBS);
+  const [activeHubSlug, setActiveHubSlug] = useState(FALLBACK_HUBS[0].slug);
 
-  const categorizedServices = {
-    "Strategy & Digital": [SERVICES[0], SERVICES[1], SERVICES[3], SERVICES[4]],
-    "Creative & Production": [SERVICES[2], SERVICES[5], SERVICES[6]]
-  };
-  const categories = Object.keys(categorizedServices);
-  const [activeCategory, setActiveCategory] = useState(categories[0]);
+  useEffect(() => {
+    let active = true;
+
+    async function loadMenuData() {
+      const supabase = getSupabaseBrowserClient();
+      if (!supabase) return;
+
+      try {
+        const [hubsRes, svcRes, mapRes] = await Promise.all([
+          supabase.from('hubs').select('id, slug, name, sort_order').order('sort_order', { ascending: true }),
+          supabase.from('services').select('id, slug, name, short_description, sort_order').eq('status', 'published').order('sort_order', { ascending: true }),
+          supabase.from('hub_services').select('hub_id, service_id, sort_order').order('sort_order', { ascending: true }),
+        ]);
+
+        if (!active) return;
+
+        const dbHubs = Array.isArray(hubsRes.data) ? hubsRes.data : [];
+        const dbServices = Array.isArray(svcRes.data) ? svcRes.data : [];
+        const dbMappings = Array.isArray(mapRes.data) ? mapRes.data : [];
+
+        if (dbHubs.length > 0 && dbServices.length > 0 && dbMappings.length > 0) {
+          const svcById = new Map(dbServices.map((s) => [s.id, s]));
+          const builtHubs = dbHubs.map((hub) => {
+            const linked = dbMappings
+              .filter((m) => m.hub_id === hub.id)
+              .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+              .map((m) => svcById.get(m.service_id))
+              .filter(Boolean);
+
+            const fallback = FALLBACK_HUBS.find((f) => f.slug === hub.slug);
+            return {
+              slug: hub.slug,
+              name: hub.name,
+              services: linked.length > 0 ? linked : (fallback?.services || []),
+            };
+          });
+
+          setHubs(builtHubs);
+          setActiveHubSlug((prev) =>
+            builtHubs.some((h) => h.slug === prev) ? prev : builtHubs[0].slug
+          );
+        }
+      } catch {
+        // Keep FALLBACK_HUBS on error
+      }
+    }
+
+    loadMenuData();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const activeHub = useMemo(
+    () => hubs.find((h) => h.slug === activeHubSlug) || hubs[0],
+    [hubs, activeHubSlug]
+  );
 
   const navItems = [
-    ...NAV.filter(([label]) => !['Services', 'Campaigns', 'Process'].includes(label)),
+    ['About', '/about'],
+    ['Clients', '/#clients'],
+    ['Work', '/work'],
+    ['Contact', '/contact'],
   ];
 
-  // Insert 'Clients' right after 'About' (or at the start if 'About' isn't found)
-  const aboutIndex = navItems.findIndex(([label]) => label === 'About');
-  navItems.splice(aboutIndex !== -1 ? aboutIndex + 1 : 0, 0, ['Clients', '#clients']);
-
-  const getCategoryIcon = (category) => {
-    if (category.includes("Strategy")) return <MonitorSmartphone size={16} />;
+  const getHubIcon = (slug) => {
+    if (slug.includes('advertising')) return <Megaphone size={16} />;
+    if (slug.includes('management')) return <Compass size={16} />;
+    if (slug.includes('digital')) return <MonitorSmartphone size={16} />;
+    if (slug.includes('printing')) return <Printer size={16} />;
     return <PenTool size={16} />;
   };
 
@@ -32,44 +219,75 @@ export default function Header({ onContactClick }) {
     <header className="custom-header">
       {/* MAIN NAVIGATION BAR */}
       <div className="main-nav">
-        <a href="#top" className="logo-box">
+        <Link href="/" className="logo-box">
           <img src="/lightmode-logo cl.png" alt="Clearby Political Logo" className="logo-img" />
           <div className="logo-text">
             <span className="title">Clearby <span>Political</span></span>
-            <span className="sub">Digital & Campaign Agency</span>
+            <span className="sub">Digital &amp; Campaign Agency</span>
           </div>
-        </a>
+        </Link>
 
         {/* DESKTOP NAV */}
         <nav className="desktop-nav">
           <div className="mega-trigger">
-            <a href="#services" className="nav-link">
+            <Link href="/services" className="nav-link">
               Services <ChevronDown size={14} />
-            </a>
-            
+            </Link>
+
             <div className="mega-dropdown">
               <div className="mega-col-1">
                 <h3>Campaign Services</h3>
                 <div className="mega-subtitle">Integrated political communication</div>
-                {categories.map((cat, idx) => (
-                  <button key={idx} onMouseEnter={() => setActiveCategory(cat)} className={`cat-btn ${activeCategory === cat ? 'active' : ''}`}>
-                    {getCategoryIcon(cat)} {cat}
+                {hubs.map((hub) => (
+                  <button
+                    key={hub.slug}
+                    type="button"
+                    onMouseEnter={() => setActiveHubSlug(hub.slug)}
+                    onClick={() => setActiveHubSlug(hub.slug)}
+                    className={`cat-btn ${activeHub?.slug === hub.slug ? 'active' : ''}`}
+                  >
+                    {getHubIcon(hub.slug)} {hub.name}
                   </button>
                 ))}
               </div>
 
               <div className="mega-col-2">
-                <div className="mega-subtitle" style={{ color: 'var(--navy)', opacity: 0.5, marginBottom: '24px' }}>SOLUTIONS</div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: '20px',
+                  }}
+                >
+                  <div className="mega-subtitle" style={{ color: 'var(--navy)', opacity: 0.5, marginBottom: 0 }}>
+                    {activeHub?.name?.toUpperCase() || 'SOLUTIONS'}
+                  </div>
+                  {activeHub?.slug && (
+                    <Link
+                      href={`/services/${activeHub.slug}`}
+                      style={{
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        color: 'var(--orange)',
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                      }}
+                    >
+                      View category <ArrowRight size={13} />
+                    </Link>
+                  )}
+                </div>
+
                 <div className="sol-grid">
-                  {categorizedServices[activeCategory].map((srv, idx) => {
-                    const cleanTitle = srv[0].replace(/^\d+\.\s*/, '');
-                    return (
-                      <a key={idx} href="#services" className="sol-item">
-                        <h4>{cleanTitle}</h4>
-                        <p>{srv[1]}</p>
-                      </a>
-                    )
-                  })}
+                  {(activeHub?.services || []).slice(0, 6).map((srv) => (
+                    <Link key={srv.slug} href={`/services/${srv.slug}`} className="sol-item">
+                      <h4>{srv.name}</h4>
+                      <p>{srv.short_description}</p>
+                    </Link>
+                  ))}
                 </div>
               </div>
 
@@ -92,7 +310,7 @@ export default function Header({ onContactClick }) {
                     </div>
                   </div>
                 </div>
-                <button onClick={onContactClick} className="cta-btn">
+                <button type="button" onClick={onContactClick} className="cta-btn">
                   Start a Conversation <ArrowRight size={14} />
                 </button>
               </div>
@@ -100,34 +318,39 @@ export default function Header({ onContactClick }) {
           </div>
 
           {navItems.map(([label, href]) => (
-            <a key={href} href={href} className="nav-link">{label}</a>
+            <Link key={href} href={href} className="nav-link">{label}</Link>
           ))}
         </nav>
 
         {/* HEADER ACTIONS: Get in touch FIRST, then animated Clearby Services */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <button onClick={onContactClick} className="main-btn">Get in touch</button>
+          <button type="button" onClick={onContactClick} className="main-btn">Get in touch</button>
 
-          <a 
-            href="https://clearbyservices.com/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://clearbyservices.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="main-btn animated-services-btn"
-            style={{ 
-              background: 'transparent', 
-              color: 'var(--navy)', 
+            style={{
+              background: 'transparent',
+              color: 'var(--navy)',
               border: '2px solid var(--navy)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              textDecoration: 'none'
+              textDecoration: 'none',
             }}
           >
             Clearby Services <ExternalLink size={14} />
           </a>
         </div>
 
-        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="mobile-toggle" aria-label="Toggle Menu">
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="mobile-toggle"
+          aria-label="Toggle Menu"
+        >
           {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
@@ -135,47 +358,78 @@ export default function Header({ onContactClick }) {
       {/* MOBILE MENU */}
       {mobileMenuOpen && (
         <div className="mobile-drawer">
-          <button onClick={() => setOpenSection(openSection === "services" ? null : "services")} className="mob-btn">
-            Our Services <ChevronDown size={16} style={{ transform: openSection === "services" ? 'rotate(180deg)' : 'none', transition: '0.2s' }} />
+          <button
+            type="button"
+            onClick={() => setOpenSection(openSection === 'services' ? null : 'services')}
+            className="mob-btn"
+          >
+            Our Services <ChevronDown size={16} style={{ transform: openSection === 'services' ? 'rotate(180deg)' : 'none', transition: '0.2s' }} />
           </button>
 
-          {openSection === "services" && (
+          {openSection === 'services' && (
             <div className="mob-sub">
-              {categories.map((cat, gIdx) => (
-                <div key={gIdx}>
-                  <div className="mob-cat-title">{cat}</div>
-                  {categorizedServices[cat].map((srv, sIdx) => {
-                    const cleanTitle = srv[0].replace(/^\d+\.\s*/, '');
-                    return (
-                      <a key={sIdx} href="#services" onClick={() => setMobileMenuOpen(false)} className="mob-sol">
-                        <span>{cleanTitle}</span>
-                        <span>{srv[1].substring(0, 60)}...</span>
-                      </a>
-                    )
-                  })}
+              {hubs.map((hub) => (
+                <div key={hub.slug}>
+                  <Link
+                    href={`/services/${hub.slug}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="mob-cat-title"
+                    style={{ display: 'block', textDecoration: 'none' }}
+                  >
+                    {hub.name}
+                  </Link>
+                  {(hub.services || []).map((srv) => (
+                    <Link
+                      key={srv.slug}
+                      href={`/services/${srv.slug}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="mob-sol"
+                    >
+                      <span>{srv.name}</span>
+                      <span>
+                        {srv.short_description && srv.short_description.length > 60
+                          ? `${srv.short_description.substring(0, 60)}...`
+                          : srv.short_description}
+                      </span>
+                    </Link>
+                  ))}
                 </div>
               ))}
             </div>
           )}
 
           {navItems.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="mob-link">{label}</a>
+            <Link key={href} href={href} onClick={() => setMobileMenuOpen(false)} className="mob-link">
+              {label}
+            </Link>
           ))}
 
           <div className="mob-actions">
-            <button onClick={() => { setMobileMenuOpen(false); onContactClick(); }} className="cta-btn" style={{ background: 'var(--orange)', color: 'var(--navy)' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onContactClick();
+              }}
+              className="cta-btn"
+              style={{ background: 'var(--orange)', color: 'var(--navy)' }}
+            >
               Get in touch <ArrowRight size={16} />
             </button>
-            <a 
-              href="https://clearbyservices.com/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="cta-btn animated-services-btn" 
+            <a
+              href="https://clearbyservices.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-btn animated-services-btn"
               style={{ background: 'transparent', color: 'var(--navy)', border: '2px solid var(--navy)' }}
             >
               Clearby Services <ExternalLink size={16} />
             </a>
-            <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="cta-btn" style={{ background: 'var(--beige-2)', color: 'var(--navy)', border: '1px solid #1e223d22' }}>
+            <a
+              href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}
+              className="cta-btn"
+              style={{ background: 'var(--beige-2)', color: 'var(--navy)', border: '1px solid #1e223d22' }}
+            >
               <PhoneCall size={16} color="var(--orange)" /> Call: {CONTACT.phone}
             </a>
           </div>

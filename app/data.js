@@ -8,9 +8,332 @@ export const CONTACT = {
 export const NAV = [
   ['About', '#about'],
   ['Services', '#services'],
+  ['Work', '#work'],
   ['Campaigns', '#campaigns'],
   ['Process', '#process'],
   ['FAQ', '#faq']
+];
+
+/* ==========================================================================
+   HOME PAGE CONTENT (EXACT COPY)
+   ========================================================================== */
+
+export const HERO_CONTENT = {
+  eyebrow: 'Political marketing and communication agency in India',
+  subTag: 'Elections aren’t won in silence',
+  headline: 'Leading Political Campaign Agency in India',
+  lead: 'Clearby Political brings strategy, advertising, creative communication and campaign technology together, so your message reaches the right voter, in the right language, at the right time.',
+  primaryCta: { label: 'Book a Campaign Consultation', href: '/contact/' },
+  secondaryCta: { label: 'Explore Our Services', href: '#services' },
+  trustLine: 'Election-commission-aware advertising · Digital and ground communication · Built for candidates, parties and campaign teams',
+  stats: ['[YEARS ACTIVE]', '[CAMPAIGNS SUPPORTED]', '[STATES / CONSTITUENCIES COVERED]'],
+};
+
+export const INTRO_CONTENT = {
+  heading: 'What Does a Political Advertising Agency Do?',
+  paragraphs: [
+    "A successful election campaign begins with understanding the ground reality. A political advertising agency first assesses the local political landscape through ground-level surveys, voter feedback, constituency analysis, and public perception research. Based on these insights, it develops a focused political campaign strategy that defines the candidate's positioning, key messages, communication channels, and outreach approach.",
+    'At Clearby Political, we go beyond advertising. We help candidates plan and execute their campaign strategies through coordinated ground and digital activities, with a strong focus on building a positive public image, strengthening voter engagement, and improving candidate visibility. Our integrated approach covers:',
+  ],
+  pillars: [
+    ['Political Advertising', 'Campaign promotions across Google, YouTube, Meta, LED vans, and other relevant platforms.'],
+    ['Election Campaign Management', 'From ground surveys and campaign planning to field execution and booth-level coordination.'],
+    ['Digital Campaigns', 'Strategic social media communication, content creation, and WhatsApp outreach.'],
+    ['Political Branding and Printing', 'Campaign creatives, banners, posters, brochures, and other election communication materials.'],
+  ],
+};
+
+export const ABOUT_CONTENT = {
+  heading: 'About Clearby Political Advertising Agency in India',
+  paragraphs: [
+    'Elections are won by the campaign that is clearest about who it is for and what it stands for. Clearby Political exists to help leaders say that clearly, and to keep saying it consistently across every screen, street and household.',
+    'We specialise in political campaign strategy & advertising. We work with political leaders, election candidates, parties and campaign teams on advertising, creative communication, branding and campaign technology.',
+  ],
+  beliefsHeading: 'What we believe:',
+  beliefs: [
+    ['The message comes first.', 'Tools and channels are only as good as what they carry.'],
+    ['Consistency builds trust.', 'A voter should recognise your campaign on a hoarding, a phone screen and a WhatsApp forward.'],
+    ['Rules are part of the plan.', 'A great ad that cannot run is a wasted ad.'],
+    ['Execution decides outcomes.', 'A strategy deck does not canvass a constituency. We stay with the work until polling closes.'],
+  ],
+  note: '[Add founder or leadership line, location, languages and team size once confirmed.]',
+  cta: { label: 'Meet Clearby Political →', href: '/contact/' },
+};
+
+export const HOME_SERVICES = {
+  heading: 'Political campaign services built around one plan',
+  subhead: 'Choose a single service or run a full campaign with us. Either way, strategy, creativity and execution stay joined up.',
+  cta: { label: 'Not sure which services you need? Get a recommended campaign plan →', href: '/contact/' },
+  groups: [
+    {
+      title: 'Political Advertising & Image Building',
+      description: 'Reach voters through paid media planned around your constituency, budget and election-commission requirements.',
+      items: [
+        'Political advertising strategy',
+        'Election advertising',
+        'Google and YouTube ads',
+        'Facebook and Instagram ads',
+        'LED van advertising',
+        'Political website development',
+      ],
+      linkLabel: 'Explore political advertising →',
+      href: '/services',
+    },
+    {
+      title: 'Election Campaign Management',
+      description: 'Turn strategy into daily, constituency-level action.',
+      items: [
+        'Political survey and opinion research',
+        'Booth & Voter management',
+        'Social media war room',
+        'Image building and political PR',
+        'Election management software',
+        'Door-to-door campaign management and street play (नुक्कड़ नाटक)',
+      ],
+      linkLabel: 'Explore election campaign management →',
+      href: '/services',
+    },
+    {
+      title: 'Digital Political Campaigns',
+      description: 'Build a steady, credible presence where voters spend their time.',
+      items: [
+        'Political social media management',
+        'WhatsApp political campaigns',
+        'AI Personalized video & voice production',
+        'Political Song Production',
+        'Candidate biography/documentary',
+      ],
+      linkLabel: 'Explore digital political campaigns →',
+      href: '/services',
+    },
+    {
+      title: 'Election Printing Materials',
+      description: 'Field printing materials that match your campaign identity.',
+      items: [
+        'Vision document, manifesto and inland letter',
+        'Voter slip printing',
+      ],
+      linkLabel: 'Explore election printing →',
+      href: '/services',
+    },
+  ],
+};
+
+export const PROCESS_CONTENT = {
+  heading: 'How does a Clearby Political campaign work?',
+  subhead: 'Every campaign starts with listening and ends only when the votes are counted. Our process has five stages:',
+  cta: { label: 'Book a 30-minute strategy call →', href: '/contact/' },
+};
+
+export const STEPS = [
+  ['Understand.', 'Constituency study, voter issues, past results, opposition and candidate profile. (Survey and research support: political survey.)'],
+  ['Position.', 'A clear identity, core message and one-line promise your team can repeat.'],
+  ['Build.', 'Creative, content, website, print, video and any campaign software.'],
+  ['Launch and amplify.', 'Advertising, social media, WhatsApp and field activities, planned together.'],
+  ['Track and adjust.', 'Weekly (and in the final weeks, daily) review of what is landing, with changes made quickly.'],
+];
+
+export const WHO_WE_WORK_WITH = {
+  heading: 'Who we work with',
+  items: [
+    'Candidates contesting assembly, parliamentary or local elections',
+    'First-time candidates who need identity, introduction and visibility quickly',
+    'Political parties that need consistent communication across seats',
+    'Municipal and zilla parishad candidates running tight, ward-level campaigns, see municipal corporation election campaigns',
+    'Campaign teams and office-bearers who need production, advertising or technology support',
+  ],
+};
+
+export const CASE_STUDIES = {
+  heading: 'Political campaign case studies',
+  placeholderNote: '[PLACEHOLDER: Feature 2 or 3 case studies. Only include figures you can document.]',
+  linkLabel: 'Read the full case study →',
+  items: [
+    {
+      title: 'Case Study 1',
+      challenge: '[What the leader or team needed.]',
+      whatWeDid: '[Services used, with links.]',
+      outcome: '[Verified result, e.g. reach, engagement, cost per view, turnout activity. Avoid claiming credit for the election result unless it is clearly accurate and agreed with the client.]',
+      href: '/work',
+    },
+    {
+      title: 'Case Study 2',
+      challenge: '[What the leader or team needed.]',
+      whatWeDid: '[Services used, with links.]',
+      outcome: '[Verified result, e.g. reach, engagement, cost per view, turnout activity. Avoid claiming credit for the election result unless it is clearly accurate and agreed with the client.]',
+      href: '/work',
+    },
+  ],
+};
+
+export const COMPLIANCE_CONTENT = {
+  heading: 'Are your political ads election-commission ready?',
+  paragraphs: [
+    'In India, political advertisements on electronic and social media generally need pre-certification from the Media Certification and Monitoring Committee (MCMC) before they are published. Candidates usually apply at district level and parties at state level. Candidates are also asked to declare their official social media accounts at nomination.',
+    'Clearby Political plans creative and media schedules around these steps, so approvals do not delay your launch.',
+  ],
+  listHeading: 'What we help with:',
+  disclaimer: 'Rules and timelines change by election and state. Always confirm with the current notification from the Election Commission of India or your district election office. [Add "Last updated: [DATE]".]',
+  cta: { label: 'Read our political ad compliance guide →', href: '/contact/' },
+};
+
+export const PRINCIPLES = [
+  'Preparing ads and scripts in the format approval committees expect',
+  'Building approval time into your campaign calendar',
+  'Keeping expenditure records tidy for your election accounts',
+  'Flagging risky claims before they become a problem',
+];
+
+export const TECHNOLOGY_CONTENT = {
+  heading: 'Campaign technology that keeps teams organised',
+  lead: 'A campaign runs on information: who has been contacted, what they said, and where workers are needed. Clearby Political supports campaigns with:',
+  items: [
+    'Election management software for voter, booth and worker data [Describe only features that exist today.]',
+    'Social media war room workflows for monitoring and response',
+    'WhatsApp campaign tools for structured outreach',
+    'AI voice and video production for faster, multilingual content, always reviewed by a human before release',
+  ],
+  cta: { label: 'Ask for a technology walkthrough →', href: '/contact/' },
+};
+
+export const WHY = [
+  ['One plan, not five vendors.', 'Strategy, advertising, creative, print and technology are planned together.'],
+  ['Message discipline.', 'One identity and one story across every channel and language.'],
+  ['Compliance built in.', 'Approvals are scheduled from day one.'],
+  ['Local understanding.', 'Content and outreach shaped for the constituency, not copied from another state.'],
+  ['Straight talk.', 'We tell you what we can and cannot do, and we do not guarantee election results. No honest agency can.'],
+  ['Clear reporting.', 'You see what was done, what it cost and what it achieved.'],
+];
+
+export const COMPARISON_CONTENT = {
+  heading: 'How is Clearby different from piecemeal vendors?',
+  columns: ['Separate vendors and freelancers', 'Clearby Political'],
+  rows: [
+    ['Strategy', 'Each vendor works to its own brief', 'One campaign plan shared by every team'],
+    ['Message consistency', 'Varies by channel and creator', 'Single identity across digital, print and field'],
+    ['Ad approvals', 'Often discovered late', 'Built into the calendar from the start'],
+    ['Coordination', 'You manage the vendors', 'One point of contact'],
+    ['Reporting', 'Scattered, hard to compare', 'Consolidated review'],
+    ['Speed of change', 'Slow, needs many calls', 'Quick, same-team decisions'],
+  ],
+};
+
+export const LOCAL_PRESENCE = {
+  heading: 'Political campaign agency in Maharashtra',
+  paragraphs: [
+    "Maharashtra's elections are fast-moving and highly local. Municipal wards, zilla parishads and assembly seats each need different messages, languages and media mixes.",
+    'Clearby Political supports campaigns across the state, with dedicated pages for:',
+  ],
+  locations: [
+    { label: 'Political campaign agency in Pune', href: '/contact/' },
+    { label: 'Political campaign agency in Mumbai', href: '/contact/' },
+    { label: 'Municipal corporation election campaigns', href: '/contact/' },
+  ],
+  cta: { label: 'Explore Maharashtra →', href: '/contact/' },
+};
+
+export const INSIGHTS_CONTENT = {
+  heading: 'Insights and guides',
+  subhead: 'Practical writing for candidates and campaign teams.',
+  items: [
+    {
+      category: 'COMPLIANCE',
+      title: 'Political advertisement rules in India: a plain-language guide',
+      excerpt: 'What candidates and parties need to know about MCMC pre-certification, disclosures, and ad timelines.',
+      image: '/work/post-1.webp',
+      href: '/contact/',
+    },
+    {
+      category: 'CAMPAIGN STRATEGY',
+      title: "[Suggested blog topic: How to plan a first-time candidate's campaign]",
+      excerpt: 'A practical roadmap for building identity, visibility, and voter trust from day one.',
+      image: '/work/post-2.webp',
+      href: '/contact/',
+    },
+    {
+      category: 'LOCAL ELECTIONS',
+      title: '[Suggested blog topic: Ward-level campaign communication for municipal elections]',
+      excerpt: 'How to structure hyper-local messaging, WhatsApp outreach, and ground materials for tight wards.',
+      image: '/work/post-3.webp',
+      href: '/contact/',
+    },
+    {
+      category: 'DIGITAL OPERATIONS',
+      title: '[Suggested blog topic: What a social media war room actually does]',
+      excerpt: 'Inside daily monitoring, rapid response, content calendars, and coordinated campaign publishing.',
+      image: '/work/post-4.webp',
+      href: '/contact/',
+    },
+  ],
+  cta: { label: 'Read the blog →', href: '/contact/' },
+};
+
+export const FAQ = [
+  [
+    'What is a political campaign marketing agency?',
+    'It is a firm that plans and runs the communication side of an election campaign: messaging, creative content, advertising, social media, outreach support and reporting. Clearby Political offers these services to candidates, parties and campaign teams.',
+  ],
+  [
+    'What services does Clearby Political offer?',
+    'We offer political advertising, election campaign management, digital political campaigns and election printing materials, including video, branding, websites and campaign technology.',
+  ],
+  [
+    'Who can hire Clearby Political?',
+    'Political leaders, election candidates, political parties and campaign teams, including first-time candidates and municipal or zilla parishad contestants.',
+  ],
+  [
+    'Do political ads in India need approval before they run?',
+    'Generally yes. The Election Commission of India directs that political advertisements on electronic and social media be pre-certified by the relevant MCMC. Confirm the current rules for your election. Our compliance guide explains the process.',
+  ],
+  [
+    'How early should a campaign start working with an agency?',
+    'As early as possible. Research, message development, content and approvals all take time. A longer runway usually gives you more room to test and refine. [Add your recommended minimum lead time.]',
+  ],
+  [
+    'Can you manage both digital and ground campaigns?',
+    'Yes. We plan them together so that field events, social content and advertising support one story. See election campaign management.',
+  ],
+  [
+    'Do you work in Marathi, Hindi and English?',
+    '[Confirm languages before publishing.] Campaign content works best in the language voters actually use, so we plan creative and outreach accordingly.',
+  ],
+  [
+    'How much does political campaign management cost?',
+    'Cost depends on the election level, constituency size, campaign length and services chosen. We prepare a custom proposal after a short consultation. Request a proposal →',
+  ],
+  [
+    'Do you guarantee an election win?',
+    "No. Elections depend on many factors outside any agency's control. We commit to clear strategy, quality work, ethical practice and honest reporting.",
+  ],
+  [
+    'Do you work with candidates in Pune, Mumbai and across Maharashtra?',
+    'Yes. See our pages for Maharashtra, Pune and Mumbai.',
+  ],
+];
+
+export const FINAL_CTA = {
+  heading: 'Plan your campaign with Clearby Political',
+  subhead: 'Tell us the election, the constituency and the timeline. We will come back with a clear view of where to start.',
+  primaryCta: { label: 'Book a Campaign Consultation', href: '/contact/' },
+  whatsappCta: { label: 'WhatsApp Us', href: 'https://wa.me/917020112146' },
+  privacyLine: 'We keep every enquiry confidential. See our Privacy Policy.',
+};
+
+/* ==========================================================================
+   EXISTING WORK, FULL SERVICES PAGE, CLIENTS & LOGOS DATA
+   ========================================================================== */
+
+export const WORK_FILTERS = ['All', 'Post Designs', 'Reels', 'Videos'];
+
+export const WORK = [
+  { type: 'Post Designs', title: 'Rally Announcement', tag: 'Social Creative', src: '/work/post-1.webp' },
+  { type: 'Reels',        title: 'Candidate Intro',    tag: 'Short-form',     src: '/work/reel-1.webp', video: '/work/reel-1.mp4' },
+  { type: 'Post Designs', title: 'Festival Greetings', tag: 'Social Creative', src: '/work/post-2.webp' },
+  { type: 'Videos',       title: 'Campaign Film',      tag: 'Cinematic',      src: '/work/video-1.webp', video: '/work/video-1.mp4' },
+  { type: 'Reels',        title: 'Voter Outreach',     tag: 'Short-form',     src: '/work/reel-2.webp', video: '/work/reel-2.mp4' },
+  { type: 'Post Designs', title: 'Development Report', tag: 'Infographic',    src: '/work/post-3.webp' },
+  { type: 'Reels',        title: 'Event Highlights',   tag: 'Short-form',     src: '/work/reel-3.webp', video: '/work/reel-3.mp4' },
+  { type: 'Post Designs', title: 'Candidate Profile',  tag: 'Branding',       src: '/work/post-4.webp' },
 ];
 
 export const SERVICES = [
@@ -196,115 +519,72 @@ export const CAMPAIGNS = [
   ]
 ];
 
-export const STEPS = [
-  [
-    'Step 1: Understanding Your Requirements',
-    'We begin by understanding your political role, campaign objectives, communication priorities, location, timeline, existing digital presence, and expected deliverables.'
-  ],
-  [
-    'Step 2: Digital Presence & Requirement Assessment',
-    'We review relevant websites, social media platforms, branding materials, and existing communication activities to identify areas that may require improvement.'
-  ],
-  [
-    'Step 3: Strategy & Campaign Planning',
-    'Based on the assessment, we prepare a proposed scope of work covering suitable platforms, content requirements, creative formats, advertising needs, and timelines.'
-  ],
-  [
-    'Step 4: Creative Development & Execution',
-    'Our team works on the agreed deliverables, which may include website pages, social media creatives, videos, advertisements, branding, and printed materials.'
-  ],
-  [
-    'Step 5: Review, Approval & Publishing',
-    'Content and creatives are shared for review and approval. Publishing and advertising activities proceed according to the agreed approval process and applicable platform requirements.'
-  ],
-  [
-    'Step 6: Performance Monitoring & Reporting',
-    'We review available performance metrics such as reach, impressions, engagement, website traffic, and advertising performance. Reports help assess completed activities and identify opportunities for improvement.'
-  ]
-];
-
-export const WHY = [
-  [
-    'Integrated digital and creative services',
-    'Digital marketing, social media, website development, branding, video, and printing support through one coordinated service partner.'
-  ],
-  [
-    'Customised campaign requirements',
-    'Services planned according to your objectives, platforms, timeline, and available resources.'
-  ],
-  [
-    'Consistent brand communication',
-    'A coordinated visual identity across websites, social media, videos, and promotional materials.'
-  ],
-  [
-    'Technology-led execution',
-    'Responsive websites, digital campaign tools, and performance monitoring to support organised communication.'
-  ],
-  [
-    'Clear deliverables and timelines',
-    'Defined scope, review stages, approvals, and reporting for better coordination.'
-  ],
-  [
-    'Flexible engagement options',
-    'Choose individual services or combine multiple solutions based on your requirements.'
-  ],
-  [
-    'Responsible communication',
-    'A focus on accurate information, appropriate permissions, transparent advertising, and responsible use of digital channels.'
-  ]
-];
-
-export const PRINCIPLES = [
-  'Using approved and verifiable information in campaign content.',
-  'Avoiding fabricated claims, misleading information, and false endorsements.',
-  'Following applicable political advertising disclosure and authorisation requirements.',
-  'Using contact information and personal data only with appropriate permissions and lawful grounds.',
-  'Respecting platform policies and applicable communication regulations.',
-  'Obtaining client approval before publishing campaign-related content.'
-];
-
-export const FAQ = [
-  [
-    'What services does Clearby Political provide?',
-    'Clearby Political provides political digital marketing, social media management, candidate branding, political website development, digital advertising support, video production, creative design, and campaign printing services. Services can be selected individually or combined based on campaign requirements.'
-  ],
-  [
-    'Do you provide political digital marketing services in Pune?',
-    'Yes. Clearby Political is positioned to serve political leaders, candidates, parties, and campaign teams in Pune and other locations, depending on the project requirements. Contact us to discuss your location, campaign timeline, and service needs.'
-  ],
-  [
-    'Can you manage social media accounts for political candidates?',
-    'We can support political social media management through content planning, creative design, video content, scheduling, account coordination, and performance reporting. The scope is finalised according to the candidate\'s requirements and approval process.'
-  ],
-  [
-    'Do you develop websites for political leaders and candidates?',
-    'Yes. We can develop candidate profile websites and political organisation websites with sections for introductions, public updates, initiatives, policy information, galleries, event details, and contact forms.'
-  ],
-  [
-    'Can you provide complete political campaign marketing solutions?',
-    'We can coordinate multiple digital and creative services under one engagement, including social media, branding, website development, video production, advertising support, and printing. The exact scope depends on your requirements. Ground-level election operations and booth management should not be assumed unless separately confirmed.'
-  ],
-  [
-    'Do you provide political advertising services?',
-    'We provide advertising planning, creative development, campaign setup, monitoring, and reporting support, subject to platform eligibility and applicable rules. Political advertising may require verification, authorisation, disclosures, and pre-certification. Campaigns are not guaranteed approval by advertising platforms.'
-  ],
-  [
-    'Can you create political campaign videos and promotional designs?',
-    'Yes. Depending on the agreed scope, we can create candidate introduction videos, event highlights, interview edits, social media reels, posters, banners, brochures, and other campaign-related creative materials.'
-  ],
-  [
-    'Do you offer customised political marketing packages?',
-    'Yes. Engagements can be structured around individual services or a combination of digital marketing, branding, website development, advertising, video production, and printing. The scope and commercials are discussed after understanding the requirements.'
-  ],
-  [
-    'How do we get started with Clearby Political?',
-    'You can contact us with your name, organisation or candidate profile, location, campaign requirements, expected timeline, and services needed. Our team can discuss the scope and suggest a suitable approach.'
-  ],
-  [
-    'Does Clearby Political guarantee election results?',
-    'No. Political campaign outcomes depend on several factors beyond the scope of a marketing or creative service provider. We focus on delivering the agreed digital, branding, communication, and technology services professionally and transparently.'
-  ]
-];
-
-// Clean up the titles for the dropdown menu
 export const SERVICE_OPTIONS = SERVICES.map(s => s[0].replace(/^\d+\.\s*/, ''));
+
+const RAW_CLIENT_REVIEWS = [
+  { name: "Ashwini Jagtap", role: "Ex-Member of the Legislative Assembly", src: "/1.png" },
+  { name: "Manikrao Kokate", role: "Ex-Cabinet Minister, Sinnar Member of the Legislative Assembly", src: "/2.png" },
+  { name: "Madhuri Misal", role: "Minister Of State Maharashtra", src: "/3.png" },
+  { name: "Rajabhau Waje", role: "Member Of Parliament, Nashik", src: "/4.png" },
+  { name: "Ravindra Waikar", role: "Member of Parliament (MP), Mumbai North-West", src: "/5.png" },
+  { name: "Vijay Bappu Shivtare", role: "Member of the Legislative Assembly", src: "/6.png" },
+  { name: "Mahesh Landge", role: "Member of the Legislative Assembly", src: "/7.png" },
+  { name: "Anil Desai", role: "Member of Parliament, south middle Mumbai", src: "/8.png" },
+  { name: "Ashok Pawar", role: "Ex-Member of the Legislative Assembly", src: "/9.png" },
+  { name: "Ujjwal Nikam", role: "Rajya Sabha, Member of Parliament", src: "/10.png" },
+  { name: "Vikrant Patil", role: "Member of the Legislative Council", src: "/11.png" },
+  { name: "Ravindra Dhangekar", role: "Ex-Member of the Legislative Assembly", src: "/12.png" },
+  { name: "Shashikant Shinde", role: "Member of the Legislative Council", src: "/13.png" },
+  { name: "Amit Gorkhe", role: "Member of the Legislative Council", src: "/14.png" },
+  { name: "Yogesh Tilekar", role: "Member of the Legislative Council", src: "/15.png" },
+  { name: "Anup More", role: "BJYM Secretary Maharashtra", src: "/16.png" },
+  { name: "Bappu Bhegade", role: "", src: "/17.png" },
+  { name: "Amol Jawale", role: "Member of the Legislative Assembly", src: "/18.png" },
+  { name: "Vishal Patil", role: "Member Of Parliament, Sangli", src: "/19.png" },
+  { name: "Suhas Babar", role: "", src: "/20.png" },
+  { name: "Shruti Wakadkar", role: "Corporator, PCMC", src: "/25.png" },
+  { name: "Nivedita Ekbote", role: "Corporator, PMC", src: "/26.png" },
+];
+
+export const CLIENT_REVIEW_SEQUENCE = RAW_CLIENT_REVIEWS.map((item) => item.name);
+
+const orderIndexMap = new Map(
+  CLIENT_REVIEW_SEQUENCE.map((name, idx) => [name, idx])
+);
+
+export const CLIENT_REVIEWS = [...RAW_CLIENT_REVIEWS]
+  .sort((a, b) => {
+    const aIdx = orderIndexMap.has(a.name) ? orderIndexMap.get(a.name) : Number.MAX_SAFE_INTEGER;
+    const bIdx = orderIndexMap.has(b.name) ? orderIndexMap.get(b.name) : Number.MAX_SAFE_INTEGER;
+    return aIdx - bIdx;
+  })
+  .map((item, idx) => ({
+    ...item,
+    seq: idx + 1,
+  }));
+
+const logoLetters = "ABCDEFGHIJKLMNOPQRSTUVWX".split("");
+
+export const LOGO_SEQUENCE_ORDER = [
+  "A", "B", "C", "D", "E", "F", "G", "H",
+  "I", "J", "K", "L", "M", "N", "O", "P",
+  "Q", "R", "S", "T", "U", "V", "W", "X",
+];
+
+const logoMap = new Map(
+  logoLetters.map((letter) => [
+    letter,
+    {
+      id: letter,
+      name: `Symbol ${letter}`,
+      img: `/logos/${letter}.png`,
+    },
+  ])
+);
+
+export const PARTY_LOGOS = LOGO_SEQUENCE_ORDER
+  .map((letter, idx) => {
+    const base = logoMap.get(letter);
+    return base ? { ...base, step: idx + 1 } : null;
+  })
+  .filter(Boolean);

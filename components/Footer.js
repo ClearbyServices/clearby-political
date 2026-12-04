@@ -1,18 +1,71 @@
 'use client';
 
-import { Mail, Phone, MapPin } from "lucide-react";
-import { CONTACT, NAV, SERVICE_OPTIONS } from '../app/data';
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import { CONTACT } from '../app/data';
+import { getSupabaseBrowserClient } from '../lib/supabase';
+
+const FALLBACK_FOOTER_SERVICES = [
+  { slug: 'political-advertising-strategy', name: 'Political Advertising Strategy' },
+  { slug: 'election-advertising', name: 'Election Advertising' },
+  { slug: 'google-ads-political-campaigns', name: 'Google Ads for Political Campaigns' },
+  { slug: 'facebook-ads-political-campaigns', name: 'Facebook & Instagram Ads' },
+  { slug: 'political-survey-opinion-research', name: 'Political Survey & Opinion Research' },
+  { slug: 'booth-voter-management', name: 'Booth & Voter Management' },
+  { slug: 'social-media-war-room', name: 'Social Media War Room' },
+  { slug: 'political-pr-image-building', name: 'Image Building & Political PR' },
+  { slug: 'election-management-software', name: 'Election Management Software' },
+  { slug: 'whatsapp-political-campaigns', name: 'WhatsApp Political Campaigns' },
+  { slug: 'political-ai-voice-video-production', name: 'AI Voice & Video Production' },
+  { slug: 'led-van-advertising', name: 'LED Van Advertising' },
+  { slug: 'vision-document-printing', name: 'Vision Document Printing' },
+  { slug: 'voter-slip-printer', name: 'Voter Slip Printer' },
+];
 
 export default function Footer() {
-  const midPoint = Math.ceil(SERVICE_OPTIONS.length / 2);
-  const columnThreeServices = SERVICE_OPTIONS.slice(0, midPoint);
-  const columnFourServices = SERVICE_OPTIONS.slice(midPoint);
+  const [services, setServices] = useState(FALLBACK_FOOTER_SERVICES);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadFooterServices() {
+      const supabase = getSupabaseBrowserClient();
+      if (!supabase) return;
+
+      try {
+        const { data } = await supabase
+          .from('services')
+          .select('slug, name, sort_order')
+          .eq('status', 'published')
+          .order('sort_order', { ascending: true });
+
+        if (active && Array.isArray(data) && data.length > 0) {
+          setServices(data.slice(0, 14));
+        }
+      } catch {
+        // Keep FALLBACK_FOOTER_SERVICES on error
+      }
+    }
+
+    loadFooterServices();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const midPoint = Math.ceil(services.length / 2);
+  const columnThreeServices = services.slice(0, midPoint);
+  const columnFourServices = services.slice(midPoint);
 
   const pagesAndLegal = [
-    { name: "Home", href: "#top" },
-    ...NAV.map(([name, href]) => ({ name, href })),
-    { name: "Privacy Policy", href: "#" },
-    { name: "Terms of Service", href: "#" },
+    { name: 'Home', href: '/' },
+    { name: 'About', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Work', href: '/work' },
+    { name: 'Contact', href: '/contact' },
+    { name: 'Privacy Policy', href: '/privacy-policy' },
+    { name: 'Terms of Service', href: '/terms' },
   ];
 
   return (
@@ -29,7 +82,7 @@ export default function Footer() {
         .footer-contact { display: flex; flex-direction: column; gap: 16px; font-size: 0.9rem; opacity: 0.9; }
         .contact-item { display: flex; align-items: flex-start; gap: 12px; text-decoration: none; color: inherit; transition: 0.2s; }
         .contact-item:hover { color: var(--orange); }
-        .contact-item svg { color: var(--orange); margin-top: 2px; }
+        .contact-item svg { color: var(--orange); margin-top: 2px; flex-shrink: 0; }
         .footer-socials { display: flex; gap: 16px; }
         .footer-socials a { color: var(--beige); transition: 0.2s; }
         .footer-socials a:hover { color: var(--orange); }
@@ -45,11 +98,10 @@ export default function Footer() {
 
       <div className="footer-container">
         <div className="footer-grid">
-          
           <div className="footer-col">
-            <a href="#top" className="footer-logo">
+            <Link href="/" className="footer-logo">
               Clearby <span>Political</span>
-            </a>
+            </Link>
             <div className="footer-contact">
               <a href={`mailto:${CONTACT.email}`} className="contact-item">
                 <Mail size={18} /> {CONTACT.email}
@@ -62,39 +114,58 @@ export default function Footer() {
               </div>
             </div>
             <div className="footer-socials">
-              <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg></a>
-              <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" /></svg></a>
-              <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+              <Link href="/contact" aria-label="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+              </Link>
+              <Link href="/contact" aria-label="Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                </svg>
+              </Link>
+              <Link href="/contact" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </Link>
             </div>
           </div>
 
           <div className="footer-col">
-            <h3>Pages & Legal</h3>
+            <h3>Pages &amp; Legal</h3>
             <ul className="footer-links">
-              {pagesAndLegal.map((item, idx) => (
-                <li key={idx}><a href={item.href}>{item.name}</a></li>
+              {pagesAndLegal.map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href}>{item.name}</Link>
+                </li>
               ))}
             </ul>
           </div>
 
           <div className="footer-col">
-            <h3>Strategy & Digital</h3>
+            <h3>Strategy &amp; Digital</h3>
             <ul className="footer-links">
-              {columnThreeServices.map((name, idx) => (
-                <li key={idx}><a href="#services">{name}</a></li>
+              {columnThreeServices.map((srv) => (
+                <li key={srv.slug}>
+                  <Link href={`/services/${srv.slug}`}>{srv.name}</Link>
+                </li>
               ))}
             </ul>
           </div>
 
           <div className="footer-col">
-            <h3>Media & Print</h3>
+            <h3>Media &amp; Print</h3>
             <ul className="footer-links">
-              {columnFourServices.map((name, idx) => (
-                <li key={idx}><a href="#services">{name}</a></li>
+              {columnFourServices.map((srv) => (
+                <li key={srv.slug}>
+                  <Link href={`/services/${srv.slug}`}>{srv.name}</Link>
+                </li>
               ))}
             </ul>
           </div>
-
         </div>
 
         <div className="footer-bottom">
