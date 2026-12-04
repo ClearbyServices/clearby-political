@@ -5,37 +5,37 @@ import WebMcpTools from '../components/WebMcpTools';
 const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
 const body = Figtree({ subsets: ['latin'], variable: '--font-body' });
 
-const SITE_URL = 'https://clearbypolitical.com';
+const SITE_URL = 'https://www.clearbypolitical.com';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Political Digital Marketing & Campaign Services in India | Clearby Political',
+    default: 'Political Advertising & Election Campaign Strategy Agency in India',
     template: '%s | Clearby Political',
   },
   description:
-    'Clearby Political provides political digital marketing, social media management, candidate branding, campaign websites, advertising, video and printing for leaders, candidates and parties in India.',
+    'Looking for political campaign support? Get ground surveys, campaign planning, Google & Meta ads, social media, field coordination, and political branding.',
   alternates: {
-    canonical: '/',
+    canonical: `${SITE_URL}/`,
   },
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: 'Political Digital Marketing & Campaign Services in India | Clearby Political',
+    title: 'Political Advertising & Election Campaign Strategy Agency in India',
     description:
-      'Strategy, election advertising, creative communication, campaign technology and printing for candidates, parties and campaign teams across India.',
-    url: SITE_URL,
+      'Looking for political campaign support? Get ground surveys, campaign planning, Google & Meta ads, social media, field coordination, and political branding.',
+    url: `${SITE_URL}/`,
     siteName: 'Clearby Political',
     locale: 'en_IN',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Political Digital Marketing & Campaign Services in India | Clearby Political',
+    title: 'Political Advertising & Election Campaign Strategy Agency in India',
     description:
-      'Strategy, election advertising, creative communication, campaign technology and printing for candidates, parties and campaign teams across India.',
+      'Looking for political campaign support? Get ground surveys, campaign planning, Google & Meta ads, social media, field coordination, and political branding.',
   },
 };
 
@@ -46,11 +46,11 @@ const jsonLd = {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: 'Clearby Political',
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       email: 'contact@clearbyservices.com',
       telephone: '+91-7020112146',
       description:
-        'Clearby Political provides political digital marketing, social media management, candidate branding, campaign websites, advertising, video and printing for leaders, candidates and parties in India.',
+        'Looking for political campaign support? Get ground surveys, campaign planning, Google & Meta ads, social media, field coordination, and political branding.',
       address: {
         '@type': 'PostalAddress',
         streetAddress:
@@ -81,7 +81,7 @@ const jsonLd = {
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       name: 'Clearby Political',
       publisher: {
         '@id': `${SITE_URL}/#organization`,
@@ -91,7 +91,7 @@ const jsonLd = {
     {
       '@type': 'Service',
       '@id': `${SITE_URL}/#political-digital-marketing`,
-      name: 'Political Digital Marketing & Campaign Services',
+      name: 'Political Advertising & Election Campaign Strategy',
       provider: {
         '@id': `${SITE_URL}/#organization`,
       },
@@ -100,13 +100,13 @@ const jsonLd = {
         name: 'India',
       },
       serviceType: [
-        'Political Digital Marketing',
-        'Social Media Management',
-        'Candidate Branding',
-        'Campaign Websites',
         'Political Advertising',
-        'Campaign Video',
-        'Campaign Printing',
+        'Election Campaign Strategy',
+        'Ground Surveys',
+        'Google & Meta Political Ads',
+        'Social Media Management',
+        'Field Coordination',
+        'Political Branding',
       ],
     },
   ],

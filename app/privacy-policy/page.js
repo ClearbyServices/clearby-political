@@ -44,7 +44,7 @@ export default function PrivacyPolicyPage() {
             <h1>Privacy Policy</h1>
             <p className="policy-meta">Last updated: 26 Nov 2026</p>
             <p className="policy-intro">
-              Clearby Political, we respect your privacy. This policy explains what personal data we collect, why we collect it, how we use and protect it, and what choices and rights you have.
+              At Clearby Political, we respect your privacy. This policy explains what personal data we collect, why we collect it, how we use and protect it, and what choices and rights you have.
             </p>
             <p className="policy-intro">
               We aim to follow the Digital Personal Data Protection Act, 2023 and the rules under it as they come into force, together with the Information Technology Act, 2000 and rules made under it where they apply. Please read this policy together with our <Link href="/terms">Terms of Service</Link>.
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
 
               <section id="sec-6" className="policy-block">
                 <h2>6. Cookies and Analytics</h2>
-                <p>Our Website uses cookies and similar technologies to make the site work, understand how it is used and improve it. These may include [list actual tools, for example Google Analytics, Google Tag Manager, Meta Pixel, heatmap tools, chat widgets]. Where required, we ask for your consent for non-essential cookies. You can change cookie settings in your browser or through our cookie banner. Blocking some cookies may affect how the Website works.</p>
+                <p>Our Website uses cookies and similar technologies to make the site work, understand how it is used and improve it. These may include Google Analytics and Google Tag Manager. Where required, we ask for your consent for non-essential cookies. You can change cookie settings in your browser at any time. Blocking some cookies may affect how the Website works.</p>
               </section>
 
               <section id="sec-7" className="policy-block">
@@ -155,7 +155,7 @@ export default function PrivacyPolicyPage() {
 
               <section id="sec-8" className="policy-block">
                 <h2>8. Transfers Outside India</h2>
-                <p>Some of our tools or vendors may store or process data outside India. Where this happens, we take steps to protect the data and comply with the transfer rules under Indian law that apply at the time. [Confirm where your hosting, analytics and email tools actually store data.]</p>
+                <p>Some of our hosting, cloud database, analytics or email service providers may store or process data outside India. Where this happens, we take steps to protect the data and comply with the transfer rules under Indian law that apply at the time.</p>
               </section>
 
               <section id="sec-9" className="policy-block">
@@ -172,29 +172,28 @@ export default function PrivacyPolicyPage() {
                     <tbody>
                       <tr>
                         <td>Website enquiries</td>
-                        <td>[for example 24 months]</td>
+                        <td>Up to 24 months</td>
                       </tr>
                       <tr>
                         <td>Client contracts and invoices</td>
-                        <td>[for example 8 years, for tax and legal reasons]</td>
+                        <td>8 years, for tax and legal compliance</td>
                       </tr>
                       <tr>
                         <td>Campaign data</td>
-                        <td>Until the client ends the engagement, then returned or deleted within [for example 30 to 60 days] unless the law requires longer</td>
+                        <td>Until the client ends the engagement, then returned or deleted within 30 to 60 days unless the law requires longer</td>
                       </tr>
                       <tr>
                         <td>Analytics data</td>
-                        <td>[as set in your tools]</td>
+                        <td>As configured in our analytics tools (typically up to 14 months)</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
-                <p className="policy-note">[Replace with your real retention periods.]</p>
               </section>
 
               <section id="sec-10" className="policy-block">
                 <h2>10. How We Protect Data</h2>
-                <p>We use reasonable safeguards, which may include [role-based access, encryption in transit and at rest, secure hosting, multi-factor authentication, audit logs, staff confidentiality agreements and training, regular backups and secure deletion]. Field teams and volunteers working with campaign data are instructed to keep it confidential and to use only approved tools. No system is completely secure, and we cannot guarantee absolute security.</p>
+                <p>We use reasonable technical and organisational safeguards, including role-based access controls, encryption in transit and at rest, secure cloud hosting, multi-factor authentication, staff confidentiality agreements, regular backups and secure deletion. Field teams and volunteers working with campaign data are instructed to keep it confidential and to use only approved tools. No system is completely secure, and we cannot guarantee absolute security.</p>
                 <p>If a personal data breach occurs that affects you, we will notify you and the authorities as the law requires.</p>
               </section>
 
@@ -248,9 +247,18 @@ export default function PrivacyPolicyPage() {
 
               <section id="sec-17" className="policy-block">
                 <h2>17. Grievance Officer and Contact</h2>
-                <p>For questions, requests or complaints about personal data:</p>
-                <p>Grievance Officer / Data Protection Contact: [Name: Milind Darekar, Designation: CEO, Legal entity name: Clearby Political, registered address: VJ Indilife Sus-Pashan Road, Vardayani Society, Sutarwadi, Pashan Pune, Maharashtra 411021, Email: contact@clearbypolitical.com Phone: +91-7020112146 Response time: we aim to acknowledge within 7 days and respond within 30 days</p>
-                <p>You can also reach us through our contact page. <a href="https://www.clearbypolitical.com/contact/" target="_blank" rel="noopener noreferrer">https://www.clearbypolitical.com/contact/</a></p>
+                <p>For questions, requests or complaints about personal data, please contact our Grievance Officer:</p>
+                <ul>
+                  <li><strong>Name:</strong> Milind Darekar</li>
+                  <li><strong>Designation:</strong> CEO, Clearby Political</li>
+                  <li><strong>Address:</strong> VJ Indilife, Sus-Pashan Road, Vardayani Society, Sutarwadi, Pashan, Pune, Maharashtra 411021, India</li>
+                  <li><strong>Email:</strong> <a href="mailto:contact@clearbypolitical.com">contact@clearbypolitical.com</a></li>
+                  <li><strong>Phone:</strong> <a href="tel:+917020112146">+91-7020112146</a></li>
+                  <li><strong>Response time:</strong> We aim to acknowledge requests within 7 days and respond within 30 days.</li>
+                </ul>
+                <p>
+                  You can also reach us through our <Link href="/contact">contact page</Link>.
+                </p>
               </section>
             </article>
           </div>
