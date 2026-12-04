@@ -8,3 +8,7 @@ export const metadata = {
     canonical: 'https://www.clearbypolitical.com/about-cleaby-political/',
   },
 };
+
+export default function AboutLayout({ children }) {
+  return children;
+}
