@@ -15,6 +15,9 @@ export const metadata = {
   },
   description:
     'Looking for political campaign support? Get ground surveys, campaign planning, Google & Meta ads, social media, field coordination, and political branding.',
+  verification: {
+    google: 'ILqQfLwopvAG0AgUAWFEpzeBw3YH9OkX4881hQHEFuQ',
+  },
   alternates: {
     canonical: `${SITE_URL}/`,
   },
