@@ -1,6 +1,6 @@
 import { getSupabaseServerClient } from '../lib/supabase';
 
-const SITE_URL = 'https://clearbypolitical.com';
+const SITE_URL = 'https://www.clearbypolitical.com';
 
 const STATIC_ROUTES = [
   '/',

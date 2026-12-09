@@ -1,6 +1,6 @@
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://clearbypolitical.com';
+const SITE_URL = 'https://www.clearbypolitical.com';
 
 export async function GET() {
   const body = [
