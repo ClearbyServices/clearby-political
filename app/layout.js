@@ -10,6 +10,9 @@ const SITE_URL = 'https://www.clearbypolitical.com';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: '/icon.png',
+  },
   title: {
     default: 'Political Advertising & Election Campaign Strategy Agency in India',
     template: '%s | Clearby Political',
