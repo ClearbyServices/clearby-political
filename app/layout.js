@@ -54,7 +54,7 @@ const jsonLd = {
       '@id': `${SITE_URL}/#organization`,
       name: 'Clearby Political',
       url: `${SITE_URL}/`,
-      email: 'contact@clearbyservices.com',
+      email: 'contact@clearbypolitical.com',
       telephone: '+91-7020112146',
       description:
         'Looking for political campaign support? Get ground surveys, campaign planning, Google & Meta ads, social media, field coordination, and political branding.',
@@ -75,7 +75,7 @@ const jsonLd = {
         '@type': 'ContactPoint',
         contactType: 'customer support',
         telephone: '+91-7020112146',
-        email: 'contact@clearbyservices.com',
+        email: 'contact@clearbypolitical.com',
         url: `${SITE_URL}/contact/`,
         availableLanguage: ['English', 'Hindi', 'Marathi'],
       },
@@ -122,13 +122,15 @@ const jsonLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN" className={`${display.variable} ${body.variable}`}>
-      <Script id="google-tag-manager" strategy="beforeInteractive">
-        {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      <head>
+        <Script id="google-tag-manager" strategy="beforeInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-W766BPFK');`}
-      </Script>
+        </Script>
+      </head>
       <body>
         <script
           type="application/ld+json"

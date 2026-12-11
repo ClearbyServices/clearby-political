@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-const SITE_URL = 'https://clearbypolitical.com';
+const SITE_URL = 'https://www.clearbypolitical.com';
 
 const MARKDOWN_PAGES = {
   '/': `# Clearby Political
@@ -18,7 +18,7 @@ Political Digital Marketing & Election Campaign Agency in India.
   '/contact': `# Contact Clearby Political
 
 - **Phone:** +91 7020112146
-- **Email:** contact@clearbyservices.com
+- **Email:** contact@clearbypolitical.com
 - **Office:** VJ Indilife, Sus-Pashan Road, Vardayani Society, Sutarwadi, Pashan, Pune, Maharashtra 411021, India
 - **Enquiry API:** POST ${SITE_URL}/api/enquiry
 `,

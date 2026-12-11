@@ -5,38 +5,45 @@
 Clearby Political supports candidates, political parties, and campaign teams across India with voter research, paid media (Google & Meta ads with MCMC pre-certification), social media war rooms, booth management, election software, audio/video production, and election campaign printing.
 
 ## Core Pages
-- [Home](https://clearbypolitical.com/)
-- [About Clearby Political](https://clearbypolitical.com/about/)
-- [All Campaign Services](https://clearbypolitical.com/services/)
-- [Work & Portfolio](https://clearbypolitical.com/work/)
-- [Clients](https://clearbypolitical.com/clients/)
-- [Contact](https://clearbypolitical.com/contact/)
-- [Privacy Policy](https://clearbypolitical.com/privacy-policy/)
-- [Terms of Service](https://clearbypolitical.com/terms/)
+- [Home](https://www.clearbypolitical.com/)
+- [About Clearby Political](https://www.clearbypolitical.com/about/)
+- [All Campaign Services](https://www.clearbypolitical.com/services/)
+- [Work & Portfolio](https://www.clearbypolitical.com/work/)
+- [Clients](https://www.clearbypolitical.com/clients/)
+- [Contact](https://www.clearbypolitical.com/contact/)
+- [Privacy Policy](https://www.clearbypolitical.com/privacy-policy/)
+- [Terms of Service](https://www.clearbypolitical.com/terms/)
 
 ## Service Categories
-- [Political Advertising](https://clearbypolitical.com/services/political-advertising/)
-- [Election Campaign Management](https://clearbypolitical.com/services/election-campaign-management/)
-- [Digital Political Campaigns](https://clearbypolitical.com/services/digital-political-campaigns/)
-- [Election Campaign Printing](https://clearbypolitical.com/services/election-campaign-printing/)
+- [Political Advertising](https://www.clearbypolitical.com/services/political-advertising/)
+- [Election Campaign Management](https://www.clearbypolitical.com/services/election-campaign-management/)
+- [Digital Political Campaigns](https://www.clearbypolitical.com/services/digital-political-campaigns/)
+- [Election Campaign Printing](https://www.clearbypolitical.com/services/election-campaign-printing/)
 
 ## Key Services
-- [Political Advertising Strategy](https://clearbypolitical.com/services/political-advertising-strategy/)
-- [Election Advertising](https://clearbypolitical.com/services/election-advertising/)
-- [Google Ads for Political Campaigns](https://clearbypolitical.com/services/google-ads-political-campaigns/)
-- [Facebook & Instagram Political Ads](https://clearbypolitical.com/services/facebook-ads-political-campaigns/)
-- [Political Survey & Opinion Research](https://clearbypolitical.com/services/political-survey-opinion-research/)
-- [Booth & Voter Management](https://clearbypolitical.com/services/booth-voter-management/)
-- [Social Media War Room](https://clearbypolitical.com/services/social-media-war-room/)
-- [Image Building & Political PR](https://clearbypolitical.com/services/political-pr-image-building/)
-- [Election Management Software](https://clearbypolitical.com/services/election-management-software/)
-- [WhatsApp Political Campaigns](https://clearbypolitical.com/services/whatsapp-political-campaigns/)
-- [AI Voice & Video Production](https://clearbypolitical.com/services/political-ai-voice-video-production/)
-- [LED Van Advertising](https://clearbypolitical.com/services/led-van-advertising/)
-- [Vision Document Printing](https://clearbypolitical.com/services/vision-document-printing/)
-- [Voter Slip Printer](https://clearbypolitical.com/services/voter-slip-printer/)
+- [Political Advertising Strategy](https://www.clearbypolitical.com/services/political-advertising-strategy/)
+- [Election Advertising](https://www.clearbypolitical.com/services/election-advertising/)
+- [Google Ads for Political Campaigns](https://www.clearbypolitical.com/services/google-ads-political-campaigns/)
+- [Facebook & Instagram Political Ads](https://www.clearbypolitical.com/services/facebook-ads-political-campaigns/)
+- [LED Van Advertising](https://www.clearbypolitical.com/services/led-van-advertising/)
+- [Political Website Development](https://www.clearbypolitical.com/services/political-website-development/)
+- [Political Survey](https://www.clearbypolitical.com/services/political-survey/)
+- [Political Survey & Opinion Research](https://www.clearbypolitical.com/services/political-survey-opinion-research/)
+- [Poll Day Management](https://www.clearbypolitical.com/services/poll-day-management/)
+- [Booth & Voter Management](https://www.clearbypolitical.com/services/booth-voter-management/)
+- [Social Media War Room](https://www.clearbypolitical.com/services/social-media-war-room/)
+- [Image Building & Political PR](https://www.clearbypolitical.com/services/political-pr-image-building/)
+- [Election Management Software](https://www.clearbypolitical.com/services/election-management-software/)
+- [Door-to-Door Campaign Management](https://www.clearbypolitical.com/services/door-to-door-management/)
+- [Street Play (Nukkad Natak)](https://www.clearbypolitical.com/services/street-play-nukkad-natak/)
+- [WhatsApp Political Campaigns](https://www.clearbypolitical.com/services/whatsapp-political-campaigns/)
+- [AI Voice & Video Production](https://www.clearbypolitical.com/services/political-ai-voice-video-production/)
+- [Political Party Anthem & Song Production](https://www.clearbypolitical.com/services/political-party-anthem-song-production/)
+- [Political Candidate Biography & Documentary](https://www.clearbypolitical.com/services/political-candidate-biography-documentary/)
+- [Vision Document Printing](https://www.clearbypolitical.com/services/vision-document-printing/)
+- [Voter Slip Printer](https://www.clearbypolitical.com/services/voter-slip-printer/)
 
 ## Contact
 - Phone: +91 7020112146
-- Email: contact@clearbyservices.com
+- Email: contact@clearbypolitical.com
 - Office: VJ Indilife, Sus-Pashan Road, Vardayani Society, Sutarwadi, Pashan, Pune, Maharashtra 411021, India
