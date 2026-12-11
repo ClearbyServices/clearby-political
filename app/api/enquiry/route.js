@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
+const DEFAULT_CONTACT_EMAIL = 'contact@clearbypolitical.com';
+
 function getServiceSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -12,12 +14,13 @@ function getServiceSupabase() {
 
 async function sendResendAlert(payload) {
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_EMAIL;
+  const toEmail = process.env.CONTACT_EMAIL || DEFAULT_CONTACT_EMAIL;
   const fromEmail =
     process.env.RESEND_FROM_EMAIL || 'Clearby Political <onboarding@resend.dev>';
 
-  if (!apiKey || !toEmail) {
-    return { sent: false, reason: 'missing_resend_config' };
+  if (!apiKey) {
+    console.error('Missing RESEND_API_KEY');
+    return { sent: false, reason: 'missing_resend_api_key' };
   }
 
   const subject = `New Campaign Enquiry: ${payload.name} (${payload.constituency || 'Constituency N/A'})`;
@@ -34,27 +37,35 @@ async function sendResendAlert(payload) {
     .filter(Boolean)
     .join('\n');
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: fromEmail,
-      to: [toEmail],
-      subject,
-      text,
-    }),
-  });
+  const emailBody = {
+    from: fromEmail,
+    to: [toEmail],
+    subject,
+    text,
+    ...(payload.email ? { reply_to: payload.email } : {}),
+  };
 
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    console.error('Resend alert failed:', errText);
-    return { sent: false, reason: errText || 'resend_request_failed' };
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(emailBody),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.error('Resend alert failed:', res.status, errText);
+      return { sent: false, reason: errText || `resend_http_${res.status}` };
+    }
+
+    return { sent: true, reason: null };
+  } catch (err) {
+    console.error('Resend fetch error:', err);
+    return { sent: false, reason: 'resend_network_error' };
   }
-
-  return { sent: true };
 }
 
 export async function POST(request) {
@@ -63,10 +74,22 @@ export async function POST(request) {
     const name = typeof body?.name === 'string' ? body.name.trim() : '';
     const phone = typeof body?.phone === 'string' ? body.phone.trim() : '';
     const email = typeof body?.email === 'string' ? body.email.trim() : '';
-    const constituency = typeof body?.constituency === 'string' ? body.constituency.trim() : '';
+    const constituency =
+      typeof body?.constituency === 'string' && body.constituency.trim()
+        ? body.constituency.trim()
+        : typeof body?.organisation === 'string'
+        ? body.organisation.trim()
+        : '';
     const service = typeof body?.service === 'string' ? body.service.trim() : '';
-    const language = typeof body?.language === 'string' ? body.language.trim() : 'Marathi';
-    const message = typeof body?.message === 'string' ? body.message.trim() : '';
+    const language = typeof body?.language === 'string' && body.language.trim()
+      ? body.language.trim()
+      : 'Marathi';
+    const message =
+      typeof body?.message === 'string' && body.message.trim()
+        ? body.message.trim()
+        : typeof body?.requirements === 'string'
+        ? body.requirements.trim()
+        : '';
     const sourcePath = typeof body?.sourcePath === 'string' ? body.sourcePath.trim() : '/';
 
     if (!name || !phone) {
@@ -92,7 +115,7 @@ export async function POST(request) {
         phone,
         constituency: constituency || null,
         service: service || null,
-        language: language || 'Marathi',
+        language,
         message: message || null,
         source_path: sourcePath || '/',
       })
@@ -124,6 +147,7 @@ export async function POST(request) {
         id: data?.id,
         createdAt: data?.created_at,
         emailSent: emailStatus.sent,
+        emailReason: emailStatus.reason,
       },
       { status: 201 }
     );

@@ -7,19 +7,82 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import BackToTop from '../../components/BackToTop';
 
-export default function ContactPage() {
-  const [form, setForm] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    service: SERVICE_OPTIONS[0] || '',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
+const INITIAL_FORM = {
+  name: '',
+  phone: '',
+  email: '',
+  service: SERVICE_OPTIONS[0] || '',
+  message: '',
+};
 
-  const handleSubmit = (e) => {
+function validateContactForm(data) {
+  if (!data.name || data.name.length < 2) {
+    return 'Please enter your full name (at least 2 characters).';
+  }
+
+  const digitsOnly = data.phone.replace(/\D/g, '');
+  if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+    return 'Please enter a valid phone number (10 to 15 digits).';
+  }
+
+  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    return 'Please enter a valid email address.';
+  }
+
+  return null;
+}
+
+export default function ContactPage() {
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMsg('');
+
+    const payload = {
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      service: form.service.trim(),
+      message: form.message.trim(),
+      sourcePath: '/contact',
+    };
+
+    const validationError = validateContactForm(payload);
+    if (validationError) {
+      setErrorMsg(validationError);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const endpoint = CONTACT?.formEndpoint || '/api/enquiry';
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMsg(
+          data?.error || `Could not submit your inquiry. Please try again or email ${CONTACT.email}.`
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(`Network error. Please try again or email ${CONTACT.email}.`);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -85,25 +148,22 @@ export default function ContactPage() {
                   className="btn"
                   onClick={() => {
                     setSubmitted(false);
-                    setForm({
-                      name: '',
-                      phone: '',
-                      email: '',
-                      service: SERVICE_OPTIONS[0] || '',
-                      message: '',
-                    });
+                    setErrorMsg('');
+                    setForm(INITIAL_FORM);
                   }}
                 >
                   Send Another Message
                 </button>
               </div>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
+              <form className="contact-form" onSubmit={handleSubmit} noValidate>
                 <label>
                   <span>Your Name</span>
                   <input
                     type="text"
                     required
+                    minLength={2}
+                    maxLength={100}
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Enter your full name"
@@ -150,14 +210,26 @@ export default function ContactPage() {
                   <span>Campaign Details &amp; Timeline</span>
                   <textarea
                     rows={4}
+                    maxLength={2000}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Tell us about your election/campaign, location, and deliverables..."
                   />
                 </label>
 
-                <button type="submit" className="btn-primary contact-submit-btn">
-                  Submit Inquiry <ArrowRight size={18} strokeWidth={2.5} />
+                {errorMsg && (
+                  <p className="err" role="alert">
+                    {errorMsg}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn-primary contact-submit-btn"
+                  disabled={submitting}
+                >
+                  {submitting ? 'Submitting…' : 'Submit Inquiry'}{' '}
+                  {!submitting && <ArrowRight size={18} strokeWidth={2.5} />}
                 </button>
               </form>
             )}
