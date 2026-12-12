@@ -1,8 +1,8 @@
 export const CONTACT = {
-  email: 'contact@clearbyservices.com',
+  email: 'contact@clearbypolitical.com',
   phone: '+91 7020112146',
-  location: 'VJ Indilife Sus-Pashan Road,Vardayani Society, Sutarwadi,Pashan Pune, Maharashtra 411021, India',
-  formEndpoint: '' // Add your form endpoint here if using one
+  location: 'VJ Indilife, Sus-Pashan Road, Vardayani Society, Sutarwadi, Pashan, Pune, Maharashtra 411021, India',
+  formEndpoint: '/api/enquiry',
 };
 
 export const NAV = [
@@ -11,7 +11,7 @@ export const NAV = [
   ['Work', '#work'],
   ['Campaigns', '#campaigns'],
   ['Process', '#process'],
-  ['FAQ', '#faq']
+  ['FAQ', '#faq'],
 ];
 
 /* ==========================================================================
@@ -346,8 +346,8 @@ export const SERVICES = [
       'Campaign strategy development.',
       'Campaign activity scheduling.',
       'Online and offline campaign coordination.',
-      'Campaign progress monitoring and reporting.'
-    ]
+      'Campaign progress monitoring and reporting.',
+    ],
   ],
   [
     '2. Image Building & Public Relations',
@@ -360,8 +360,8 @@ export const SERVICES = [
       'Press releases and media materials.',
       'Profile development and presentation.',
       'Publicity and promotional creatives.',
-      'Digital and offline brand consistency.'
-    ]
+      'Digital and offline brand consistency.',
+    ],
   ],
   [
     '3. Social Media War Room',
@@ -375,8 +375,8 @@ export const SERVICES = [
       'Campaign announcement graphics.',
       'Media monitoring and reporting.',
       'Content planning and brainstorming.',
-      'Digital communication coordination.'
-    ]
+      'Digital communication coordination.',
+    ],
   ],
   [
     '4. Political Survey & Public Opinion Research',
@@ -388,8 +388,8 @@ export const SERVICES = [
       'Survey data collection coordination.',
       'Digital and telephone survey solutions.',
       'Response organisation and reporting.',
-      'Survey data presentation.'
-    ]
+      'Survey data presentation.',
+    ],
   ],
   [
     '5. Booth Management & Field Coordination',
@@ -401,8 +401,8 @@ export const SERVICES = [
       'Team communication coordination.',
       'Field activity reporting.',
       'Operational information management.',
-      'Coordination support for authorised representatives.'
-    ]
+      'Coordination support for authorised representatives.',
+    ],
   ],
   [
     '6. Election Management Software & Digital Solutions',
@@ -414,8 +414,8 @@ export const SERVICES = [
       'Organisational data management.',
       'Software configuration and implementation.',
       'Virtual and digital management solutions.',
-      'Technical support and maintenance.'
-    ]
+      'Technical support and maintenance.',
+    ],
   ],
   [
     '7. Photography & Videography',
@@ -429,8 +429,8 @@ export const SERVICES = [
       'Interview and speech recording.',
       'Video editing and post-production.',
       'Promotional video creation.',
-      'Motion graphics and visual content.'
-    ]
+      'Motion graphics and visual content.',
+    ],
   ],
   [
     '8. E-Campaign & Digital Communication',
@@ -442,8 +442,8 @@ export const SERVICES = [
       'Bulk message coordination.',
       'Approved announcement distribution.',
       'Communication scheduling.',
-      'Delivery monitoring and reporting.'
-    ]
+      'Delivery monitoring and reporting.',
+    ],
   ],
   [
     '9. AI-Based Campaign Technology',
@@ -455,8 +455,8 @@ export const SERVICES = [
       'Voice-based communication solutions.',
       'AI-supported content production.',
       'Technology-assisted communication workflows.',
-      'Automated reporting and process support.'
-    ]
+      'Automated reporting and process support.',
+    ],
   ],
   [
     '10. Voter Slip Printer Solutions',
@@ -467,8 +467,8 @@ export const SERVICES = [
       'Printer setup and configuration.',
       'Printing equipment support.',
       'On-demand document printing.',
-      'Hardware and operational assistance.'
-    ]
+      'Hardware and operational assistance.',
+    ],
   ],
   [
     '11. LED Van & Mobile Digital Advertising',
@@ -480,8 +480,8 @@ export const SERVICES = [
       'LED screen advertising coordination.',
       'Video and graphic display preparation.',
       'Mobile screen presentation support.',
-      'Event-based LED display services.'
-    ]
+      'Event-based LED display services.',
+    ],
   ],
   [
     '12. Printing & Campaign Materials',
@@ -495,55 +495,55 @@ export const SERVICES = [
       'Banners and flex printing.',
       'Visiting cards and stationery.',
       'Outdoor promotional materials.',
-      'Custom printing solutions.'
-    ]
-  ]
+      'Custom printing solutions.',
+    ],
+  ],
 ];
 
 export const CAMPAIGNS = [
   [
     'Independent Election Candidates',
-    'Candidates contesting local, state, or national elections may need a professional digital identity, candidate website, social media presence, campaign creatives, and video content. We help organise these requirements into a coordinated communication plan.'
+    'Candidates contesting local, state, or national elections may need a professional digital identity, candidate website, social media presence, campaign creatives, and video content. We help organise these requirements into a coordinated communication plan.',
   ],
   [
     'Political Parties & Party Units',
-    'Political parties and their local or regional units may require consistent branding, digital communication, social media management, campaign websites, and promotional materials. We provide flexible services based on the scale and scope of the engagement.'
+    'Political parties and their local or regional units may require consistent branding, digital communication, social media management, campaign websites, and promotional materials. We provide flexible services based on the scale and scope of the engagement.',
   ],
   [
     'Elected Representatives & Public Representatives',
-    'Representatives who want to communicate public updates, initiatives, events, and constituency-related information can benefit from a structured digital presence. We support ongoing communication through websites, social media, design, and video content.'
+    'Representatives who want to communicate public updates, initiatives, events, and constituency-related information can benefit from a structured digital presence. We support ongoing communication through websites, social media, design, and video content.',
   ],
   [
     'Political Campaign Teams',
-    'Campaign teams often coordinate several activities at once. Our services can support their digital and creative requirements through planned content, advertising support, campaign materials, and reporting.'
-  ]
+    'Campaign teams often coordinate several activities at once. Our services can support their digital and creative requirements through planned content, advertising support, campaign materials, and reporting.',
+  ],
 ];
 
-export const SERVICE_OPTIONS = SERVICES.map(s => s[0].replace(/^\d+\.\s*/, ''));
+export const SERVICE_OPTIONS = SERVICES.map((s) => s[0].replace(/^\d+\.\s*/, ''));
 
 const RAW_CLIENT_REVIEWS = [
-  { name: "Ashwini Jagtap", role: "Ex-Member of the Legislative Assembly", src: "/1.png" },
-  { name: "Manikrao Kokate", role: "Ex-Cabinet Minister, Sinnar Member of the Legislative Assembly", src: "/2.png" },
-  { name: "Madhuri Misal", role: "Minister Of State Maharashtra", src: "/3.png" },
-  { name: "Rajabhau Waje", role: "Member Of Parliament, Nashik", src: "/4.png" },
-  { name: "Ravindra Waikar", role: "Member of Parliament (MP), Mumbai North-West", src: "/5.png" },
-  { name: "Vijay Bappu Shivtare", role: "Member of the Legislative Assembly", src: "/6.png" },
-  { name: "Mahesh Landge", role: "Member of the Legislative Assembly", src: "/7.png" },
-  { name: "Anil Desai", role: "Member of Parliament, south middle Mumbai", src: "/8.png" },
-  { name: "Ashok Pawar", role: "Ex-Member of the Legislative Assembly", src: "/9.png" },
-  { name: "Ujjwal Nikam", role: "Rajya Sabha, Member of Parliament", src: "/10.png" },
-  { name: "Vikrant Patil", role: "Member of the Legislative Council", src: "/11.png" },
-  { name: "Ravindra Dhangekar", role: "Ex-Member of the Legislative Assembly", src: "/12.png" },
-  { name: "Shashikant Shinde", role: "Member of the Legislative Council", src: "/13.png" },
-  { name: "Amit Gorkhe", role: "Member of the Legislative Council", src: "/14.png" },
-  { name: "Yogesh Tilekar", role: "Member of the Legislative Council", src: "/15.png" },
-  { name: "Anup More", role: "BJYM Secretary Maharashtra", src: "/16.png" },
-  { name: "Bappu Bhegade", role: "", src: "/17.png" },
-  { name: "Amol Jawale", role: "Member of the Legislative Assembly", src: "/18.png" },
-  { name: "Vishal Patil", role: "Member Of Parliament, Sangli", src: "/19.png" },
-  { name: "Suhas Babar", role: "", src: "/20.png" },
-  { name: "Shruti Wakadkar", role: "Corporator, PCMC", src: "/25.png" },
-  { name: "Nivedita Ekbote", role: "Corporator, PMC", src: "/26.png" },
+  { name: 'Ashwini Jagtap', role: 'Ex-Member of the Legislative Assembly', src: '/1.png' },
+  { name: 'Manikrao Kokate', role: 'Ex-Cabinet Minister, Sinnar Member of the Legislative Assembly', src: '/2.png' },
+  { name: 'Madhuri Misal', role: 'Minister Of State Maharashtra', src: '/3.png' },
+  { name: 'Rajabhau Waje', role: 'Member Of Parliament, Nashik', src: '/4.png' },
+  { name: 'Ravindra Waikar', role: 'Member of Parliament (MP), Mumbai North-West', src: '/5.png' },
+  { name: 'Vijay Bappu Shivtare', role: 'Member of the Legislative Assembly', src: '/6.png' },
+  { name: 'Mahesh Landge', role: 'Member of the Legislative Assembly', src: '/7.png' },
+  { name: 'Anil Desai', role: 'Member of Parliament, south middle Mumbai', src: '/8.png' },
+  { name: 'Ashok Pawar', role: 'Ex-Member of the Legislative Assembly', src: '/9.png' },
+  { name: 'Ujjwal Nikam', role: 'Rajya Sabha, Member of Parliament', src: '/10.png' },
+  { name: 'Vikrant Patil', role: 'Member of the Legislative Council', src: '/11.png' },
+  { name: 'Ravindra Dhangekar', role: 'Ex-Member of the Legislative Assembly', src: '/12.png' },
+  { name: 'Shashikant Shinde', role: 'Member of the Legislative Council', src: '/13.png' },
+  { name: 'Amit Gorkhe', role: 'Member of the Legislative Council', src: '/14.png' },
+  { name: 'Yogesh Tilekar', role: 'Member of the Legislative Council', src: '/15.png' },
+  { name: 'Anup More', role: 'BJYM Secretary Maharashtra', src: '/16.png' },
+  { name: 'Bappu Bhegade', role: '', src: '/17.png' },
+  { name: 'Amol Jawale', role: 'Member of the Legislative Assembly', src: '/18.png' },
+  { name: 'Vishal Patil', role: 'Member Of Parliament, Sangli', src: '/19.png' },
+  { name: 'Suhas Babar', role: '', src: '/20.png' },
+  { name: 'Shruti Wakadkar', role: 'Corporator, PCMC', src: '/25.png' },
+  { name: 'Nivedita Ekbote', role: 'Corporator, PMC', src: '/26.png' },
 ];
 
 export const CLIENT_REVIEW_SEQUENCE = RAW_CLIENT_REVIEWS.map((item) => item.name);
@@ -563,12 +563,12 @@ export const CLIENT_REVIEWS = [...RAW_CLIENT_REVIEWS]
     seq: idx + 1,
   }));
 
-const logoLetters = "ABCDEFGHIJKLMNOPQRSTUVWX".split("");
+const logoLetters = 'ABCDEFGHIJKLMNOPQRSTUVWX'.split('');
 
 export const LOGO_SEQUENCE_ORDER = [
-  "A", "B", "C", "D", "E", "F", "G", "H",
-  "I", "J", "K", "L", "M", "N", "O", "P",
-  "Q", "R", "S", "T", "U", "V", "W", "X",
+  'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H',
+  'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
+  'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
 ];
 
 const logoMap = new Map(
