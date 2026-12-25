@@ -320,20 +320,72 @@ export const FINAL_CTA = {
 };
 
 /* ==========================================================================
-   EXISTING WORK, FULL SERVICES PAGE, CLIENTS & LOGOS DATA
+   WORK SHOWCASE, FULL SERVICES PAGE, CLIENTS & LOGOS DATA
    ========================================================================== */
 
-export const WORK_FILTERS = ['All', 'Post Designs', 'Reels', 'Videos'];
+export const WORK_FILTERS = [
+  'All',
+  'Reels',
+  'Videos',
+  'Post Designs',
+  'Carousels',
+  'Banners',
+];
+
+const MEDIA_BASE = 'https://media.clearbypolitical.com';
 
 export const WORK = [
-  { type: 'Post Designs', title: 'Rally Announcement', tag: 'Social Creative', src: '/work/post-1.webp' },
-  { type: 'Reels',        title: 'Candidate Intro',    tag: 'Short-form',     src: '/work/reel-1.webp', video: '/work/reel-1.mp4' },
-  { type: 'Post Designs', title: 'Festival Greetings', tag: 'Social Creative', src: '/work/post-2.webp' },
-  { type: 'Videos',       title: 'Campaign Film',      tag: 'Cinematic',      src: '/work/video-1.webp', video: '/work/video-1.mp4' },
-  { type: 'Reels',        title: 'Voter Outreach',     tag: 'Short-form',     src: '/work/reel-2.webp', video: '/work/reel-2.mp4' },
-  { type: 'Post Designs', title: 'Development Report', tag: 'Infographic',    src: '/work/post-3.webp' },
-  { type: 'Reels',        title: 'Event Highlights',   tag: 'Short-form',     src: '/work/reel-3.webp', video: '/work/reel-3.mp4' },
-  { type: 'Post Designs', title: 'Candidate Profile',  tag: 'Branding',       src: '/work/post-4.webp' },
+  /* --- 9:16 VERTICAL REELS (5 Demos · Autoplay Muted) --- */
+  { id: 'reel-1', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-1.webp`, video: `${MEDIA_BASE}/reels/reel-1.mp4` },
+  { id: 'reel-2', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-2.webp`, video: `${MEDIA_BASE}/reels/reel-2.mp4` },
+  { id: 'reel-3', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-3.webp`, video: `${MEDIA_BASE}/reels/reel-3.mp4` },
+  { id: 'reel-4', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-4.webp`, video: `${MEDIA_BASE}/reels/reel-4.mp4` },
+  { id: 'reel-5', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-5.webp`, video: `${MEDIA_BASE}/reels/reel-5.mp4` },
+
+  /* --- 16:9 LANDSCAPE VIDEOS (4 Demos · Autoplay Muted) --- */
+  { id: 'video-1', type: 'Videos', format: '16:9', src: `${MEDIA_BASE}/videos/video-1.webp`, video: `${MEDIA_BASE}/videos/video-1.mp4` },
+  { id: 'video-2', type: 'Videos', format: '16:9', src: `${MEDIA_BASE}/videos/video-2.webp`, video: `${MEDIA_BASE}/videos/video-2.mp4` },
+  { id: 'video-3', type: 'Videos', format: '16:9', src: `${MEDIA_BASE}/videos/video-3.webp`, video: `${MEDIA_BASE}/videos/video-3.mp4` },
+  { id: 'video-4', type: 'Videos', format: '16:9', src: `${MEDIA_BASE}/videos/video-4.webp`, video: `${MEDIA_BASE}/videos/video-4.mp4` },
+
+  /* --- 4:5 SOCIAL MEDIA POST DESIGNS --- */
+  { id: 'post-1', type: 'Post Designs', format: '4:5', tag: 'Social Creative', title: 'Rally Announcement', src: `${MEDIA_BASE}/posts/post-1.webp` },
+  { id: 'post-2', type: 'Post Designs', format: '4:5', tag: 'Social Creative', title: 'Festival Greetings', src: `${MEDIA_BASE}/posts/post-2.webp` },
+  { id: 'post-3', type: 'Post Designs', format: '4:5', tag: 'Infographic', title: 'Development Report', src: `${MEDIA_BASE}/posts/post-3.webp` },
+  { id: 'post-4', type: 'Post Designs', format: '4:5', tag: 'Branding', title: 'Candidate Profile', src: `${MEDIA_BASE}/posts/post-4.webp` },
+
+  /* --- 4:5 MULTI-SLIDE CAROUSEL POSTS --- */
+  {
+    id: 'carousel-1',
+    type: 'Carousels',
+    format: '4:5',
+    tag: 'Carousel · 4 Slides',
+    title: '5-Year Progress Card',
+    src: `${MEDIA_BASE}/carousels/c1-1.webp`,
+    slides: [
+      `${MEDIA_BASE}/carousels/c1-1.webp`,
+      `${MEDIA_BASE}/carousels/c1-2.webp`,
+      `${MEDIA_BASE}/carousels/c1-3.webp`,
+      `${MEDIA_BASE}/carousels/c1-4.webp`,
+    ],
+  },
+  {
+    id: 'carousel-2',
+    type: 'Carousels',
+    format: '4:5',
+    tag: 'Carousel · 3 Slides',
+    title: 'Ward Manifesto Highlights',
+    src: `${MEDIA_BASE}/carousels/c2-1.webp`,
+    slides: [
+      `${MEDIA_BASE}/carousels/c2-1.webp`,
+      `${MEDIA_BASE}/carousels/c2-2.webp`,
+      `${MEDIA_BASE}/carousels/c2-3.webp`,
+    ],
+  },
+
+  /* --- CUSTOM SIZE BANNERS & HOARDINGS --- */
+  { id: 'banner-1', type: 'Banners', format: 'banner', tag: 'Hoarding & Flex', title: 'Election Manifesto Banner', src: `${MEDIA_BASE}/banners/banner-1.webp` },
+  { id: 'banner-2', type: 'Banners', format: 'banner', tag: 'Social Header', title: 'Campaign Launch Cover', src: `${MEDIA_BASE}/banners/banner-2.webp` },
 ];
 
 export const SERVICES = [
@@ -529,7 +581,7 @@ const RAW_CLIENT_REVIEWS = [
   { name: 'Ravindra Waikar', role: 'Member of Parliament (MP), Mumbai North-West', src: '/5.png' },
   { name: 'Vijay Bappu Shivtare', role: 'Member of the Legislative Assembly', src: '/6.png' },
   { name: 'Mahesh Landge', role: 'Member of the Legislative Assembly', src: '/7.png' },
-  { name: 'Anil Desai', role: 'Member of Parliament, south middle Mumbai', src: '/8.png' },
+  { name: 'Anil Desai', role: 'Member of Parliament, South-Central Mumbai', src: '/8.png' },
   { name: 'Ashok Pawar', role: 'Ex-Member of the Legislative Assembly', src: '/9.png' },
   { name: 'Ujjwal Nikam', role: 'Rajya Sabha, Member of Parliament', src: '/10.png' },
   { name: 'Vikrant Patil', role: 'Member of the Legislative Council', src: '/11.png' },
@@ -548,9 +600,7 @@ const RAW_CLIENT_REVIEWS = [
 
 export const CLIENT_REVIEW_SEQUENCE = RAW_CLIENT_REVIEWS.map((item) => item.name);
 
-const orderIndexMap = new Map(
-  CLIENT_REVIEW_SEQUENCE.map((name, idx) => [name, idx])
-);
+const orderIndexMap = new Map(CLIENT_REVIEW_SEQUENCE.map((name, idx) => [name, idx]));
 
 export const CLIENT_REVIEWS = [...RAW_CLIENT_REVIEWS]
   .sort((a, b) => {
@@ -558,10 +608,7 @@ export const CLIENT_REVIEWS = [...RAW_CLIENT_REVIEWS]
     const bIdx = orderIndexMap.has(b.name) ? orderIndexMap.get(b.name) : Number.MAX_SAFE_INTEGER;
     return aIdx - bIdx;
   })
-  .map((item, idx) => ({
-    ...item,
-    seq: idx + 1,
-  }));
+  .map((item, idx) => ({ ...item, seq: idx + 1 }));
 
 const logoLetters = 'ABCDEFGHIJKLMNOPQRSTUVWX'.split('');
 
@@ -572,14 +619,7 @@ export const LOGO_SEQUENCE_ORDER = [
 ];
 
 const logoMap = new Map(
-  logoLetters.map((letter) => [
-    letter,
-    {
-      id: letter,
-      name: `Symbol ${letter}`,
-      img: `/logos/${letter}.png`,
-    },
-  ])
+  logoLetters.map((letter) => [letter, { id: letter, name: `Symbol ${letter}`, img: `/logos/${letter}.png` }])
 );
 
 export const PARTY_LOGOS = LOGO_SEQUENCE_ORDER

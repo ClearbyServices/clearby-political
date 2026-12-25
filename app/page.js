@@ -10,7 +10,7 @@ import {
   MapPin,
   ChevronLeft,
   ChevronRight,
-} from "lucide-react";
+} from 'lucide-react';
 import {
   CONTACT,
   HERO_CONTENT,
@@ -42,6 +42,7 @@ import FaqAccordion from '../components/FaqAccordion';
 import BackToTop from '../components/BackToTop';
 import { ClientTestimonials } from '../components/ClientTestimonials';
 import WorkShowcase from '../components/WorkShowcase';
+import HeroEmblem from '../components/HeroEmblem';
 
 const SERVICE_LABEL_TO_SLUG = {
   'political advertising strategy': 'political-advertising-strategy',
@@ -254,13 +255,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hero-static-card">
-              <img
-                src="/hero.png"
-                alt="Political Campaign Image"
-                style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }}
-              />
-            </div>
+            <HeroEmblem src="/hero.png" alt="Political Campaign Image" />
           </div>
         </section>
 
