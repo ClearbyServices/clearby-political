@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import {
   ChevronDown,
@@ -85,8 +85,10 @@ function getHubIcon(slug) {
 }
 
 export default function Header({ onContactClick }) {
+  const headerRef = useRef(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openSection, setOpenSection] = useState(null);
+  const [megaOpen, setMegaOpen] = useState(false);
   const [hubs, setHubs] = useState(FALLBACK_HUBS);
   const [activeHubSlug, setActiveHubSlug] = useState(FALLBACK_HUBS[0].slug);
 
@@ -134,17 +136,40 @@ export default function Header({ onContactClick }) {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setMegaOpen(false);
+        setMobileMenuOpen(false);
+      }
+    }
+    function handlePointerDown(e) {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setMegaOpen(false);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, []);
+
   const activeHub = useMemo(
     () => hubs.find((h) => h.slug === activeHubSlug) || hubs[0],
     [hubs, activeHubSlug]
   );
 
-  const closeDrawer = () => setMobileMenuOpen(false);
+  const closeAll = () => {
+    setMegaOpen(false);
+    setMobileMenuOpen(false);
+  };
 
   return (
-    <header className="custom-header">
+    <header ref={headerRef} className="custom-header">
       <div className="main-nav">
-        <Link href="/" className="logo-box" style={{ flexShrink: 0 }}>
+        <Link href="/" className="logo-box" onClick={closeAll}>
           <img src="/lightmode-logo cl.png" alt="Clearby Political Logo" className="logo-img" />
           <div className="logo-text">
             <span className="title">Clearby <span>Political</span></span>
@@ -153,12 +178,24 @@ export default function Header({ onContactClick }) {
         </Link>
 
         <nav className="desktop-nav" aria-label="Primary">
-          <div className="mega-trigger">
-            <Link href="/services" className="nav-link" style={{ whiteSpace: 'nowrap' }}>
+          <div
+            className="mega-trigger"
+            onMouseEnter={() => setMegaOpen(true)}
+            onMouseLeave={() => setMegaOpen(false)}
+          >
+            <Link
+              href="/services"
+              className="nav-link"
+              aria-expanded={megaOpen}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                setMegaOpen((prev) => !prev);
+              }}
+            >
               Services <ChevronDown size={14} />
             </Link>
 
-            <div className="mega-dropdown">
+            <div className={`mega-dropdown ${megaOpen ? 'is-open' : ''}`} role="region" aria-label="Campaign Services Menu">
               <div className="mega-col-1">
                 <h3>Campaign Services</h3>
                 <div className="mega-subtitle">Integrated political communication</div>
@@ -176,15 +213,10 @@ export default function Header({ onContactClick }) {
               </div>
 
               <div className="mega-col-2">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                  <div className="mega-subtitle" style={{ color: 'var(--navy)', opacity: 0.5, marginBottom: 0 }}>
-                    {activeHub?.name?.toUpperCase() || 'SOLUTIONS'}
-                  </div>
+                <div className="mega-panel-head">
+                  <span className="mega-panel-kicker">{activeHub?.name || 'SOLUTIONS'}</span>
                   {activeHub?.slug && (
-                    <Link
-                      href={`/services/${activeHub.slug}`}
-                      style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--orange)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                    >
+                    <Link href={`/services/${activeHub.slug}`} className="mega-view-all" onClick={closeAll}>
                       View category <ArrowRight size={13} />
                     </Link>
                   )}
@@ -192,7 +224,7 @@ export default function Header({ onContactClick }) {
 
                 <div className="sol-grid">
                   {(activeHub?.services || []).slice(0, 6).map((srv) => (
-                    <Link key={srv.slug} href={`/services/${srv.slug}`} className="sol-item">
+                    <Link key={srv.slug} href={`/services/${srv.slug}`} className="sol-item" onClick={closeAll}>
                       <h4>{srv.name}</h4>
                       <p>{srv.short_description}</p>
                     </Link>
@@ -205,21 +237,25 @@ export default function Header({ onContactClick }) {
                   <h3>Why Clearby?</h3>
                   <div className="mega-subtitle">Consistent and clear messaging.</div>
                   <div className="feature-item">
-                    <CheckCircle2 size={20} />
+                    <CheckCircle2 size={18} />
                     <div>
                       <h4>Integrated Execution</h4>
-                      <p>Digital, creative, and tech handled under one roof.</p>
+                      <p>Digital, creative, and tech under one roof.</p>
                     </div>
                   </div>
                   <div className="feature-item">
-                    <Megaphone size={20} />
+                    <Megaphone size={18} />
                     <div>
                       <h4>Responsible Campaigning</h4>
-                      <p>Adherence to ECI guidelines and platform policies.</p>
+                      <p>ECI guidelines and platform policies.</p>
                     </div>
                   </div>
                 </div>
-                <button type="button" onClick={onContactClick} className="cta-btn">
+                <button
+                  type="button"
+                  onClick={() => { closeAll(); onContactClick?.(); }}
+                  className="cta-btn"
+                >
                   Start a Conversation <ArrowRight size={14} />
                 </button>
               </div>
@@ -227,14 +263,14 @@ export default function Header({ onContactClick }) {
           </div>
 
           {NAV_ITEMS.map(([label, href]) => (
-            <Link key={href} href={href} className="nav-link" style={{ whiteSpace: 'nowrap' }}>
+            <Link key={href} href={href} className="nav-link" onClick={closeAll}>
               {label}
             </Link>
           ))}
         </nav>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-          <button type="button" onClick={onContactClick} className="main-btn" style={{ whiteSpace: 'nowrap' }}>
+        <div className="header-actions">
+          <button type="button" onClick={onContactClick} className="main-btn">
             Get in touch
           </button>
 
@@ -242,17 +278,7 @@ export default function Header({ onContactClick }) {
             href="https://clearbyservices.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="main-btn animated-services-btn"
-            style={{
-              background: 'transparent',
-              color: 'var(--navy)',
-              border: '2px solid var(--navy)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              textDecoration: 'none',
-              whiteSpace: 'nowrap',
-            }}
+            className="main-btn outline-btn animated-services-btn"
           >
             Clearby Services <ExternalLink size={14} />
           </a>
@@ -263,6 +289,7 @@ export default function Header({ onContactClick }) {
           onClick={() => setMobileMenuOpen((o) => !o)}
           className="mobile-toggle"
           aria-label="Toggle Menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -286,11 +313,11 @@ export default function Header({ onContactClick }) {
             <div className="mob-sub">
               {hubs.map((hub) => (
                 <div key={hub.slug}>
-                  <Link href={`/services/${hub.slug}`} onClick={closeDrawer} className="mob-cat-title" style={{ display: 'block', textDecoration: 'none' }}>
+                  <Link href={`/services/${hub.slug}`} onClick={closeAll} className="mob-cat-title">
                     {hub.name}
                   </Link>
                   {(hub.services || []).map((srv) => (
-                    <Link key={srv.slug} href={`/services/${srv.slug}`} onClick={closeDrawer} className="mob-sol">
+                    <Link key={srv.slug} href={`/services/${srv.slug}`} onClick={closeAll} className="mob-sol">
                       <span>{srv.name}</span>
                       <span>
                         {srv.short_description && srv.short_description.length > 60
@@ -305,7 +332,7 @@ export default function Header({ onContactClick }) {
           )}
 
           {NAV_ITEMS.map(([label, href]) => (
-            <Link key={href} href={href} onClick={closeDrawer} className="mob-link">
+            <Link key={href} href={href} onClick={closeAll} className="mob-link">
               {label}
             </Link>
           ))}
@@ -313,9 +340,8 @@ export default function Header({ onContactClick }) {
           <div className="mob-actions">
             <button
               type="button"
-              onClick={() => { closeDrawer(); onContactClick(); }}
-              className="cta-btn"
-              style={{ background: 'var(--orange)', color: 'var(--navy)' }}
+              onClick={() => { closeAll(); onContactClick?.(); }}
+              className="cta-btn mob-cta-primary"
             >
               Get in touch <ArrowRight size={16} />
             </button>
@@ -323,15 +349,13 @@ export default function Header({ onContactClick }) {
               href="https://clearbyservices.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-btn animated-services-btn"
-              style={{ background: 'transparent', color: 'var(--navy)', border: '2px solid var(--navy)' }}
+              className="cta-btn mob-cta-outline animated-services-btn"
             >
               Clearby Services <ExternalLink size={16} />
             </a>
             <a
               href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}
-              className="cta-btn"
-              style={{ background: 'var(--beige-2)', color: 'var(--navy)', border: '1px solid #1e223d22' }}
+              className="cta-btn mob-cta-muted"
             >
               <PhoneCall size={16} color="var(--orange)" /> Call: {CONTACT.phone}
             </a>
