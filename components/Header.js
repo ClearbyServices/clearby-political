@@ -187,10 +187,8 @@ export default function Header({ onContactClick }) {
               href="/services"
               className="nav-link"
               aria-expanded={megaOpen}
-              onClick={(e) => {
-                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                setMegaOpen((prev) => !prev);
-              }}
+              onFocus={() => setMegaOpen(true)}
+              onClick={closeAll}
             >
               Services <ChevronDown size={14} />
             </Link>
