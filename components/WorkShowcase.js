@@ -2,21 +2,20 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  X,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
-  ChevronDown,
   Volume2,
   VolumeX,
   Maximize2,
   Layers,
   Send,
+  Play,
 } from 'lucide-react';
 import { WORK, WORK_FILTERS } from '../app/data';
+import ReelsLightbox from './ReelsLightbox';
 
 const SHELF_META = {
   Reels: {
@@ -50,11 +49,23 @@ function getFormatClass(item) {
   return 'fmt-post';
 }
 
-function WorkCard({ item, onOpen, index = 0, total = 1 }) {
+/* ==========================================================================
+   SINGLE WORK CARD (REEL / VIDEO / CAROUSEL / IMAGE)
+   ========================================================================== */
+function WorkCard({
+  item,
+  onOpen,
+  isLightboxOpen = false,
+  index = 0,
+  total = 1,
+}) {
   const cardRef = useRef(null);
   const videoRef = useRef(null);
+  const mutedRef = useRef(true);
+
   const [isMuted, setIsMuted] = useState(true);
   const [slideIdx, setSlideIdx] = useState(0);
+  const [failed, setFailed] = useState(false);
 
   const isVideo = Boolean(item.video);
   const slides =
@@ -63,14 +74,45 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
   const hasMeta = !isVideo && (item.tag || item.title);
 
   useEffect(() => {
+    mutedRef.current = isMuted;
+  }, [isMuted]);
+
+  useEffect(() => {
+    if (videoRef.current?.error) setFailed(true);
+  }, []);
+
+  useEffect(() => {
+    const muteSelf = (e) => {
+      const video = videoRef.current;
+      if (!video || e.detail === video) return;
+      video.muted = true;
+      mutedRef.current = true;
+      setIsMuted(true);
+    };
+    window.addEventListener('ws:unmute', muteSelf);
+    return () => window.removeEventListener('ws:unmute', muteSelf);
+  }, []);
+
+  // Auto-play when visible; pause when scrolled away or when lightbox is open
+  useEffect(() => {
     if (!isVideo || !cardRef.current || !videoRef.current) return;
     const videoEl = videoRef.current;
+
+    if (isLightboxOpen) {
+      videoEl.pause();
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          videoEl.muted = isMuted;
-          videoEl.play().catch(() => {});
+          videoEl.muted = mutedRef.current;
+          videoEl.play().catch(() => {
+            videoEl.muted = true;
+            mutedRef.current = true;
+            setIsMuted(true);
+            videoEl.play().catch(() => {});
+          });
         } else {
           videoEl.pause();
         }
@@ -80,15 +122,21 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
 
     observer.observe(cardRef.current);
     return () => observer.disconnect();
-  }, [isVideo, isMuted]);
+  }, [isVideo, isLightboxOpen]);
 
   const toggleMute = (e) => {
     e.stopPropagation();
     const nextMuted = !isMuted;
+    mutedRef.current = nextMuted;
     setIsMuted(nextMuted);
+    if (!nextMuted) {
+      window.dispatchEvent(new CustomEvent('ws:unmute', { detail: videoRef.current }));
+    }
     if (videoRef.current) {
       videoRef.current.muted = nextMuted;
-      videoRef.current.play().catch(() => {});
+      if (videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+      }
     }
   };
 
@@ -99,45 +147,42 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
   };
 
   return (
-    <motion.article
+    <article
       ref={cardRef}
-      layout
       className={`ws-card ${formatClass}`}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.24 }}
       onContextMenu={preventContext}
     >
-      <div
-        className="ws-media"
-        onClick={() => onOpen(slideIdx)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onOpen(slideIdx);
-          }
-        }}
-        aria-label={item.title ? `Open ${item.title}` : `Open ${item.type}`}
-      >
-        {isVideo ? (
-          <video
-            ref={videoRef}
-            src={item.video}
-            poster={item.src}
-            muted={isMuted}
-            autoPlay
-            loop
-            playsInline
-            preload="none"
-            controlsList="nodownload noplaybackrate"
-            disablePictureInPicture
-            disableRemotePlayback
-            onContextMenu={preventContext}
-            className="ws-video"
-          />
+      <div className="ws-media">
+        <button
+          type="button"
+          className="ws-open"
+          onClick={() => onOpen(slideIdx)}
+          aria-label={item.title ? `Open ${item.title}` : `Open ${item.type}`}
+        />
+        {/* Media Layer */}
+        {isVideo && failed ? (
+          <p className="ws-missing">Preview unavailable</p>
+        ) : isVideo ? (
+          <>
+            <video
+              ref={videoRef}
+              src={item.video}
+              poster={item.src}
+              muted={isMuted}
+              loop
+              playsInline
+              preload="metadata"
+              controlsList="nodownload noplaybackrate"
+              disablePictureInPicture
+              disableRemotePlayback
+              onError={() => setFailed(true)}
+              onContextMenu={preventContext}
+              className="ws-video"
+            />
+            <span className="ws-play-hint" aria-hidden="true">
+              <Play size={22} fill="currentColor" />
+            </span>
+          </>
         ) : slides ? (
           <>
             <img
@@ -187,6 +232,7 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
           />
         )}
 
+        {/* Top-Left Format Badge */}
         <span className="ws-badge">
           {slides ? (
             <>
@@ -205,8 +251,9 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
           )}
         </span>
 
+        {/* Top-Right Quick Action */}
         <div className="ws-top-right">
-          {isVideo ? (
+          {isVideo && !failed ? (
             <button
               type="button"
               className="ws-icon-btn"
@@ -222,8 +269,9 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
           )}
         </div>
 
+        {/* Mobile Floating Action Rail */}
         <div className="ws-mobile-actions" onClick={(e) => e.stopPropagation()}>
-          {isVideo && (
+          {isVideo && !failed && (
             <button
               type="button"
               className="ws-act-btn"
@@ -254,6 +302,7 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
         </div>
       </div>
 
+      {/* Desktop Footer */}
       <div className="ws-footer">
         {hasMeta && (
           <div className="ws-meta">
@@ -270,282 +319,48 @@ function WorkCard({ item, onOpen, index = 0, total = 1 }) {
           <ArrowRight size={15} />
         </button>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
-/* Single slide inside the Fullscreen Vertical Feed Lightbox */
-function LightboxSlide({
-  item,
-  index,
-  total,
-  isActive,
-  isMuted,
-  onToggleMute,
-  initialSlide = 0,
-  onClose,
-}) {
-  const videoRef = useRef(null);
-  const [slideIdx, setSlideIdx] = useState(initialSlide);
-  const isVideo = Boolean(item.video);
-  const slides =
-    Array.isArray(item.slides) && item.slides.length > 1 ? item.slides : null;
-  const isReel = item.format === '9:16' || item.type === 'Reels';
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = isMuted;
-    if (isActive) {
-      v.play().catch(() => {});
-    } else {
-      v.pause();
-    }
-  }, [isActive, isMuted]);
-
-  return (
-    <div className="lb-slide" data-idx={index}>
-      <div
-        className={`lb-frame ${isReel ? 'is-reel' : ''}`}
-        onClick={(e) => e.stopPropagation()}
-        onContextMenu={preventContext}
-      >
-        {isVideo ? (
-          <video
-            ref={videoRef}
-            src={item.video}
-            poster={item.src}
-            muted={isMuted}
-            controls
-            playsInline
-            loop
-            controlsList="nodownload noplaybackrate"
-            disablePictureInPicture
-            disableRemotePlayback
-            onContextMenu={preventContext}
-            className="lb-media"
-          />
-        ) : slides ? (
-          <>
-            <img
-              src={slides[slideIdx]}
-              alt={`${item.title || 'Carousel'} — Slide ${slideIdx + 1}`}
-              draggable={false}
-              onContextMenu={preventContext}
-              className="lb-media is-contain"
-            />
-            <button
-              type="button"
-              className="ws-slide-arrow left"
-              onClick={() =>
-                setSlideIdx((s) => (s - 1 + slides.length) % slides.length)
-              }
-              aria-label="Previous slide"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              className="ws-slide-arrow right"
-              onClick={() => setSlideIdx((s) => (s + 1) % slides.length)}
-              aria-label="Next slide"
-            >
-              <ChevronRight size={18} />
-            </button>
-            <div className="ws-slide-dots">
-              {slides.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className={`ws-dot ${i === slideIdx ? 'active' : ''}`}
-                  onClick={() => setSlideIdx(i)}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
-            </div>
-          </>
-        ) : (
-          <img
-            src={item.src}
-            alt={item.title || item.type}
-            draggable={false}
-            onContextMenu={preventContext}
-            className="lb-media is-contain"
-          />
-        )}
-
-        {/* Top-Left Counter */}
-        <span className="ws-badge">
-          {item.format?.toUpperCase() || item.type} · {index + 1}/{total}
-        </span>
-
-        {/* Floating Action Rail (Desktop + Laptop + Mobile) */}
-        <div className="lb-actions">
-          {isVideo && (
-            <button
-              type="button"
-              className="ws-act-btn"
-              onClick={onToggleMute}
-              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-            >
-              {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-              <span>{isMuted ? 'Sound' : 'Mute'}</span>
-            </button>
-          )}
-          <Link
-            href="/contact"
-            className="ws-act-btn is-primary"
-            onClick={onClose}
-            aria-label="Request similar"
-          >
-            <Send size={18} />
-            <span>Enquire</span>
-          </Link>
-        </div>
-
-        {/* Bottom Caption (Non-video items only) */}
-        {!isVideo && (item.title || item.tag) && (
-          <div className="lb-overlay-cap">
-            {item.tag && <small>{item.tag}</small>}
-            {item.title && <strong>{item.title}</strong>}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* Fullscreen Vertical Snap-Scroll Lightbox (Same Insta/YT experience on Desktop & Mobile) */
-function LightboxFeed({ items, startIndex, initialSlide, onClose }) {
-  const feedRef = useRef(null);
-  const [activeIdx, setActiveIdx] = useState(startIndex);
-  const [isMuted, setIsMuted] = useState(false);
-
-  const scrollToIdx = useCallback(
-    (idx, behavior = 'smooth') => {
-      const container = feedRef.current;
-      if (!container) return;
-      const clamped = Math.max(0, Math.min(items.length - 1, idx));
-      const target = container.children[clamped];
-      if (target) target.scrollIntoView({ behavior, block: 'start' });
-    },
-    [items.length]
-  );
-
-  // Jump immediately to the clicked item on open
-  useEffect(() => {
-    scrollToIdx(startIndex, 'instant');
-  }, [startIndex, scrollToIdx]);
-
-  // Track which slide is currently active
-  useEffect(() => {
-    const container = feedRef.current;
-    if (!container) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-idx'));
-            if (!Number.isNaN(idx)) setActiveIdx(idx);
-          }
-        });
-      },
-      { root: container, threshold: 0.6 }
-    );
-
-    Array.from(container.children).forEach((child) => observer.observe(child));
-    return () => observer.disconnect();
-  }, [items.length]);
-
-  // Keyboard navigation + body scroll lock
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        scrollToIdx(activeIdx + 1);
-      }
-      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        scrollToIdx(activeIdx - 1);
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [activeIdx, onClose, scrollToIdx]);
-
-  return (
-    <div
-      className="lb lb-feed-backdrop"
-      onClick={onClose}
-      onContextMenu={preventContext}
-      role="dialog"
-      aria-modal="true"
-      aria-label="Creative showcase viewer"
-    >
-      <button
-        type="button"
-        className="lb-btn lb-close"
-        onClick={onClose}
-        aria-label="Close"
-      >
-        <X size={22} />
-      </button>
-
-      {/* Desktop Up / Down Reel Navigation */}
-      {items.length > 1 && (
-        <div
-          className="lb-desk-nav"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            type="button"
-            className="lb-btn"
-            onClick={() => scrollToIdx(activeIdx - 1)}
-            disabled={activeIdx === 0}
-            aria-label="Previous"
-          >
-            <ChevronUp size={22} />
-          </button>
-          <button
-            type="button"
-            className="lb-btn"
-            onClick={() => scrollToIdx(activeIdx + 1)}
-            disabled={activeIdx === items.length - 1}
-            aria-label="Next"
-          >
-            <ChevronDown size={22} />
-          </button>
-        </div>
-      )}
-
-      <div ref={feedRef} className="lb-feed no-scrollbar">
-        {items.map((item, i) => (
-          <LightboxSlide
-            key={item.id || item.video || item.src || `${item.type}-${i}`}
-            item={item}
-            index={i}
-            total={items.length}
-            isActive={i === activeIdx}
-            isMuted={isMuted}
-            onToggleMute={() => setIsMuted((m) => !m)}
-            initialSlide={i === startIndex ? initialSlide : 0}
-            onClose={onClose}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function FormatShelf({ type, items, onSelectItem }) {
+/* ==========================================================================
+   CATEGORY SHELF (HORIZONTAL TRACK ON DESKTOP, VERTICAL FEED ON MOBILE)
+   ========================================================================== */
+function FormatShelf({ type, items, onSelectItem, isLightboxOpen }) {
   const rowRef = useRef(null);
+  const [navState, setNavState] = useState({
+    overflow: false,
+    canPrev: false,
+    canNext: false,
+  });
   const meta = SHELF_META[type] || { label: type, sub: '' };
+
+  const syncNav = useCallback(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const overflow = el.scrollWidth > el.clientWidth + 4;
+    const canPrev = el.scrollLeft > 4;
+    const canNext = el.scrollLeft < el.scrollWidth - el.clientWidth - 4;
+    setNavState((prev) =>
+      prev.overflow === overflow &&
+      prev.canPrev === canPrev &&
+      prev.canNext === canNext
+        ? prev
+        : { overflow, canPrev, canNext }
+    );
+  }, []);
+
+  useEffect(() => {
+    syncNav();
+    const el = rowRef.current;
+    if (!el) return;
+    el.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav);
+    return () => {
+      el.removeEventListener('scroll', syncNav);
+      window.removeEventListener('resize', syncNav);
+    };
+  }, [syncNav, items.length]);
 
   const scrollRow = (dir) => {
     const el = rowRef.current;
@@ -563,27 +378,33 @@ function FormatShelf({ type, items, onSelectItem }) {
             <span className="ws-shelf-count">{items.length}</span>
           </div>
           {meta.sub && <p>{meta.sub}</p>}
-          <span className="ws-mobile-swipe-hint">Swipe up for next ↑</span>
+          {items.length > 1 && (
+            <span className="ws-mobile-swipe-hint">Swipe up for next ↑</span>
+          )}
         </div>
 
-        <div className="work-nav" aria-label={`Scroll ${meta.label}`}>
-          <button
-            type="button"
-            className="work-nav-btn"
-            onClick={() => scrollRow('prev')}
-            aria-label={`Previous ${type}`}
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            type="button"
-            className="work-nav-btn"
-            onClick={() => scrollRow('next')}
-            aria-label={`Next ${type}`}
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
+        {navState.overflow && (
+          <div className="work-nav" aria-label={`Scroll ${meta.label}`}>
+            <button
+              type="button"
+              className="work-nav-btn"
+              onClick={() => scrollRow('prev')}
+              disabled={!navState.canPrev}
+              aria-label={`Previous ${type}`}
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              className="work-nav-btn"
+              onClick={() => scrollRow('next')}
+              disabled={!navState.canNext}
+              aria-label={`Next ${type}`}
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        )}
       </div>
 
       <div ref={rowRef} className="ws-track ws-mobile-feed no-scrollbar">
@@ -593,7 +414,8 @@ function FormatShelf({ type, items, onSelectItem }) {
             item={item}
             index={idx}
             total={items.length}
-            onOpen={(initialSlide = 0) => onSelectItem(item, initialSlide)}
+            isLightboxOpen={isLightboxOpen}
+            onOpen={(initialSlide = 0) => onSelectItem(items, idx, initialSlide)}
           />
         ))}
       </div>
@@ -601,6 +423,9 @@ function FormatShelf({ type, items, onSelectItem }) {
   );
 }
 
+/* ==========================================================================
+   MAIN WORK SHOWCASE SECTION
+   ========================================================================== */
 export default function WorkShowcase() {
   const filters =
     Array.isArray(WORK_FILTERS) && WORK_FILTERS.length > 0
@@ -609,37 +434,23 @@ export default function WorkShowcase() {
   const allWork = Array.isArray(WORK) ? WORK : [];
 
   const [filter, setFilter] = useState('All');
-  const [openIdx, setOpenIdx] = useState(null);
-  const [lbSlide, setLbSlide] = useState(0);
+  const [lightboxState, setLightboxState] = useState(null);
 
+  const isLightboxOpen = Boolean(lightboxState);
   const visibleItems =
     filter === 'All' ? allWork : allWork.filter((w) => w.type === filter);
   const shelfOrder = filters.filter((f) => f !== 'All');
 
-  const openByItem = (item, initialSlide = 0) => {
-    const idx = visibleItems.findIndex(
-      (w) =>
-        (w.id && w.id === item.id) ||
-        (w.video && w.video === item.video) ||
-        (w.src && w.src === item.src)
-    );
-    if (idx !== -1) {
-      setLbSlide(initialSlide);
-      setOpenIdx(idx);
-    }
+  const openLightbox = (items, index, initialSlide = 0) => {
+    setLightboxState({ items, index, initialSlide });
   };
 
   const close = useCallback(() => {
-    setOpenIdx(null);
-    setLbSlide(0);
+    setLightboxState(null);
   }, []);
 
   return (
-    <section
-      id="work"
-      className="work-sec"
-      onContextMenu={preventContext}
-    >
+    <section id="work" className="work-sec" onContextMenu={preventContext}>
       <div className="wrap">
         <div className="work-head">
           <span className="work-eyebrow">CAMPAIGN PORTFOLIO</span>
@@ -652,24 +463,33 @@ export default function WorkShowcase() {
 
         <div
           className="work-filters no-scrollbar"
-          role="tablist"
+          role="group"
           aria-label="Filter work"
         >
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              role="tab"
-              aria-selected={filter === f}
-              className={`work-pill ${filter === f ? 'on' : ''}`}
-              onClick={() => {
-                setFilter(f);
-                setOpenIdx(null);
-              }}
-            >
-              <span>{f}</span>
-            </button>
-          ))}
+          {filters.map((f) => {
+            const active = filter === f;
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={active}
+                className={`work-pill ${active ? 'on' : ''}`}
+                onClick={() => {
+                  setFilter(f);
+                  setLightboxState(null);
+                }}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="workFilterPill"
+                    className="work-pill-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span className="work-pill-label">{f}</span>
+              </button>
+            );
+          })}
         </div>
 
         {filter === 'All' ? (
@@ -682,7 +502,8 @@ export default function WorkShowcase() {
                   key={type}
                   type={type}
                   items={group}
-                  onSelectItem={openByItem}
+                  isLightboxOpen={isLightboxOpen}
+                  onSelectItem={openLightbox}
                 />
               );
             })}
@@ -693,29 +514,27 @@ export default function WorkShowcase() {
               .toLowerCase()
               .replace(/\s+/g, '-')} ws-mobile-feed no-scrollbar`}
           >
-            <AnimatePresence mode="popLayout">
-              {visibleItems.map((item, i) => (
-                <WorkCard
-                  key={item.id || item.video || item.src || `${item.type}-${i}`}
-                  item={item}
-                  index={i}
-                  total={visibleItems.length}
-                  onOpen={(initialSlide = 0) => {
-                    setLbSlide(initialSlide);
-                    setOpenIdx(i);
-                  }}
-                />
-              ))}
-            </AnimatePresence>
+            {visibleItems.map((item, i) => (
+              <WorkCard
+                key={item.id || item.video || item.src || `${item.type}-${i}`}
+                item={item}
+                index={i}
+                total={visibleItems.length}
+                isLightboxOpen={isLightboxOpen}
+                onOpen={(initialSlide = 0) =>
+                  openLightbox(visibleItems, i, initialSlide)
+                }
+              />
+            ))}
           </div>
         )}
       </div>
 
-      {openIdx !== null && visibleItems.length > 0 && (
-        <LightboxFeed
-          items={visibleItems}
-          startIndex={openIdx}
-          initialSlide={lbSlide}
+      {lightboxState && lightboxState.items.length > 0 && (
+        <ReelsLightbox
+          items={lightboxState.items}
+          startIndex={lightboxState.index}
+          initialSlide={lightboxState.initialSlide}
           onClose={close}
         />
       )}
