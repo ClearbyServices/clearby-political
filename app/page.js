@@ -447,44 +447,7 @@ export default function Home() {
           <ClientTestimonials testimonials={CLIENT_REVIEWS} />
         </div>
 
-        {/* --- SECTION 9: CASE STUDIES --- */}
-        <section id="case-studies" className="cases-modern">
-          <div className="wrap">
-            <div className="cases-head">
-              <h2>{CASE_STUDIES.heading}</h2>
-            </div>
-
-            <div className="cases-grid">
-              {CASE_STUDIES.items.map((cs, idx) => (
-                <article className="case-card" key={cs.title}>
-                  <div className="case-top">
-                    <span className="case-badge">0{idx + 1}</span>
-                    <h3>{cs.title}</h3>
-                  </div>
-
-                  <div className="case-body">
-                    <div className="case-row">
-                      <span className="case-label">Challenge:</span>
-                      <p>{cs.challenge}</p>
-                    </div>
-                    <div className="case-row">
-                      <span className="case-label">What we did:</span>
-                      <p>{cs.whatWeDid}</p>
-                    </div>
-                    <div className="case-row">
-                      <span className="case-label">Outcome:</span>
-                      <p>{cs.outcome}</p>
-                    </div>
-                  </div>
-
-                  <Link href={cs.href} className="case-link">
-                    {CASE_STUDIES.linkLabel}
-                  </Link>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+        
 
         {/* --- SECTION 10: COMPLIANCE --- */}
         <section className="resp-modern">
