@@ -322,7 +322,6 @@ export const FINAL_CTA = {
 /* ==========================================================================
    WORK SHOWCASE, FULL SERVICES PAGE, CLIENTS & LOGOS DATA
    ========================================================================== */
-
 export const WORK_FILTERS = [
   'All',
   'Reels',
@@ -331,16 +330,120 @@ export const WORK_FILTERS = [
   'Carousels',
   'Banners',
 ];
-
 const MEDIA_BASE = 'https://media.clearbypolitical.com';
+const reelUrl = (file) => `${MEDIA_BASE}/reels/${encodeURIComponent(file)}`;
+const DEMO_REEL_URL = 'https://www.instagram.com/reel/DgMawc5x7xX/';
 
 export const WORK = [
-  /* --- 9:16 VERTICAL REELS (5 Demos · Autoplay Muted) --- */
-  { id: 'reel-1', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-1.webp`, video: `${MEDIA_BASE}/reels/reel-1.mp4` },
-  { id: 'reel-2', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-2.webp`, video: `${MEDIA_BASE}/reels/reel-2.mp4` },
-  { id: 'reel-3', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-3.webp`, video: `${MEDIA_BASE}/reels/reel-3.mp4` },
-  { id: 'reel-4', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-4.webp`, video: `${MEDIA_BASE}/reels/reel-4.mp4` },
-  { id: 'reel-5', type: 'Reels', format: '9:16', src: `${MEDIA_BASE}/reels/reel-5.webp`, video: `${MEDIA_BASE}/reels/reel-5.mp4` },
+  /* --- 9:16 VERTICAL REELS (All 9 files from public_html/media/reels) --- */
+  {
+    id: 'reel-1',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Youth Outreach Campaign Cut',
+    views: '185K',
+    likes: '19.8K',
+    externalUrl: DEMO_REEL_URL, // replace with real post URL
+    video: reelUrl('reel-1.mp4'),
+  },
+  {
+    id: 'reel-2',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Constituency Walk & Voter Connect',
+    views: '142K',
+    likes: '12.4K',
+    externalUrl: DEMO_REEL_URL, // replace with real post URL
+    video: reelUrl('reel-2.mp4'),
+  },
+  {
+    id: 'reel-3',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Rally Highlights — 9:16 Edit',
+    views: '98K',
+    likes: '8.9K',
+    externalUrl: DEMO_REEL_URL, // replace with real post URL
+    video: reelUrl('reel-3.mp4'),
+  },
+  {
+    id: 'reel-4',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Anup Dada — Kusti Spardha Reel',
+    views: '',
+    likes: '',
+    externalUrl: '',
+    video: reelUrl('Anup Dada Kusti Spardha reel.mp4'),
+  },
+  {
+    id: 'reel-5',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Bapu — Airport Talk',
+    views: '',
+    likes: '',
+    externalUrl: '',
+    video: reelUrl('Bapu airport talk.mp4'),
+  },
+  {
+    id: 'reel-6',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Bapu — Fanpage Campaign Reel',
+    views: '',
+    likes: '',
+    externalUrl: '',
+    video: reelUrl('bapu reel fanpage01.mp4'),
+  },
+  {
+    id: 'reel-7',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Ram Bhau — Fix Nagrsevak Motion Video',
+    views: '',
+    likes: '',
+    externalUrl: '',
+    video: reelUrl('Ram Bhau Fix Nagrsevak Motion Video.mp4'),
+  },
+  {
+    id: 'reel-8',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Ravan Dahan — Tilekar Reel',
+    views: '',
+    likes: '',
+    externalUrl: '',
+    video: reelUrl('Ravan Dahan Tilekar Reel.mp4'),
+  },
+  {
+    id: 'reel-9',
+    type: 'Reels',
+    format: '9:16',
+    platform: 'instagram',
+    tag: 'Instagram Reel',
+    title: 'Shrikant Bhau — Motion Video',
+    views: '',
+    likes: '',
+    externalUrl: '',
+    video: reelUrl('Shrikant Bhau Motion Video (तिकीट फिक्स.. हॅट्रि.mp4'),
+  },
 
   /* --- 16:9 LANDSCAPE VIDEOS (4 Demos · Autoplay Muted) --- */
   { id: 'video-1', type: 'Videos', format: '16:9', src: `${MEDIA_BASE}/videos/video-1.webp`, video: `${MEDIA_BASE}/videos/video-1.mp4` },

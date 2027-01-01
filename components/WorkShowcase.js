@@ -12,11 +12,20 @@ import {
   Maximize2,
   Layers,
   Send,
-  Play,
+  ExternalLink,
+  Eye,
+  Heart,
+  Music2,
+  MessageCircle,
+  Bookmark,
+  MoreHorizontal,
 } from 'lucide-react';
 import { WORK, WORK_FILTERS } from '../app/data';
 import ReelsLightbox from './ReelsLightbox';
 
+/* ==========================================================================
+   SHELF METADATA & HELPERS
+   ========================================================================== */
 const SHELF_META = {
   Reels: {
     label: '9:16 Vertical Reels',
@@ -49,8 +58,21 @@ function getFormatClass(item) {
   return 'fmt-post';
 }
 
+function YouTubeIcon() {
+  return (
+    <svg width="16" height="12" viewBox="0 0 24 17" fill="none" aria-hidden="true">
+      <rect width="24" height="17" rx="4.5" fill="#FF0000" />
+      <path d="M9.8 12.1V4.9L16 8.5L9.8 12.1Z" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
 /* ==========================================================================
-   SINGLE WORK CARD (REEL / VIDEO / CAROUSEL / IMAGE)
+   SINGLE WORK CARD
+   - 9:16 Video      -> Instagram Reels UI (.is-insta-reel)
+   - 16:9 Video      -> YouTube Player UI (.is-yt-video)
+   - 4:5 Post/Slides -> Instagram Feed Post UI (.is-insta-post)
+   - Banners/Other   -> Standard Portfolio Card
    ========================================================================== */
 function WorkCard({
   item,
@@ -66,12 +88,23 @@ function WorkCard({
   const [isMuted, setIsMuted] = useState(true);
   const [slideIdx, setSlideIdx] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [liked, setLiked] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   const isVideo = Boolean(item.video);
   const slides =
     Array.isArray(item.slides) && item.slides.length > 1 ? item.slides : null;
   const formatClass = getFormatClass(item);
-  const hasMeta = !isVideo && (item.tag || item.title);
+  const hasMeta = Boolean(item.tag || item.title);
+  const hasReach = Boolean(item.views || item.likes);
+
+  const isInstaReel = formatClass === 'fmt-reel' && isVideo;
+  const isYouTubeVideo = formatClass === 'fmt-video' && isVideo;
+  const isInstaPost = formatClass === 'fmt-post' && !isVideo;
+  const isStandardCard = !isInstaReel && !isYouTubeVideo && !isInstaPost;
+
+  const handle = item.handle || '@clearbypolitical';
 
   useEffect(() => {
     mutedRef.current = isMuted;
@@ -81,6 +114,7 @@ function WorkCard({
     if (videoRef.current?.error) setFailed(true);
   }, []);
 
+  // Ensure only one video plays with audio at a time
   useEffect(() => {
     const muteSelf = (e) => {
       const video = videoRef.current;
@@ -129,6 +163,7 @@ function WorkCard({
     const nextMuted = !isMuted;
     mutedRef.current = nextMuted;
     setIsMuted(nextMuted);
+
     if (!nextMuted) {
       window.dispatchEvent(new CustomEvent('ws:unmute', { detail: videoRef.current }));
     }
@@ -140,18 +175,64 @@ function WorkCard({
     }
   };
 
+  const handleTimeUpdate = () => {
+    const v = videoRef.current;
+    if (!v || !v.duration) return;
+    setProgress((v.currentTime / v.duration) * 100);
+  };
+
+  const handleSeek = (e) => {
+    e.stopPropagation();
+    const v = videoRef.current;
+    if (!v || !v.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+    v.currentTime = pct * v.duration;
+    setProgress(pct * 100);
+  };
+
   const stepSlide = (e, dir) => {
     e.stopPropagation();
     if (!slides) return;
     setSlideIdx((prev) => (prev + dir + slides.length) % slides.length);
   };
 
+  const modeClass = isInstaReel
+    ? 'is-insta-reel'
+    : isYouTubeVideo
+      ? 'is-yt-video'
+      : isInstaPost
+        ? 'is-insta-post'
+        : '';
+
   return (
     <article
       ref={cardRef}
-      className={`ws-card ${formatClass}`}
+      className={`ws-card ${formatClass} ${modeClass}`}
       onContextMenu={preventContext}
     >
+      {/* INSTAGRAM FEED POST HEADER (4:5 Posts & Carousels) */}
+      {isInstaPost && (
+        <div className="igp-head">
+          <div className="igp-author">
+            <span className="igp-avatar" aria-hidden="true">CP</span>
+            <div className="igp-author-text">
+              <strong>{handle}</strong>
+              {item.tag && <small>{item.tag}</small>}
+            </div>
+          </div>
+          <button
+            type="button"
+            className="igp-more-btn"
+            onClick={() => onOpen(slideIdx)}
+            aria-label={`Open ${item.title || 'post'}`}
+          >
+            <MoreHorizontal size={18} />
+          </button>
+        </div>
+      )}
+
+      {/* MEDIA CONTAINER */}
       <div className="ws-media">
         <button
           type="button"
@@ -159,30 +240,27 @@ function WorkCard({
           onClick={() => onOpen(slideIdx)}
           aria-label={item.title ? `Open ${item.title}` : `Open ${item.type}`}
         />
+
         {/* Media Layer */}
         {isVideo && failed ? (
           <p className="ws-missing">Preview unavailable</p>
         ) : isVideo ? (
-          <>
-            <video
-              ref={videoRef}
-              src={item.video}
-              poster={item.src}
-              muted={isMuted}
-              loop
-              playsInline
-              preload="metadata"
-              controlsList="nodownload noplaybackrate"
-              disablePictureInPicture
-              disableRemotePlayback
-              onError={() => setFailed(true)}
-              onContextMenu={preventContext}
-              className="ws-video"
-            />
-            <span className="ws-play-hint" aria-hidden="true">
-              <Play size={22} fill="currentColor" />
-            </span>
-          </>
+          <video
+            ref={videoRef}
+            src={item.video}
+            poster={item.src}
+            muted={isMuted}
+            loop
+            playsInline
+            preload="metadata"
+            controlsList="nodownload noplaybackrate"
+            disablePictureInPicture
+            disableRemotePlayback
+            onTimeUpdate={isYouTubeVideo ? handleTimeUpdate : undefined}
+            onError={() => setFailed(true)}
+            onContextMenu={preventContext}
+            className="ws-video"
+          />
         ) : slides ? (
           <>
             <img
@@ -209,17 +287,19 @@ function WorkCard({
             >
               <ChevronRight size={16} />
             </button>
-            <div className="ws-slide-dots" onClick={(e) => e.stopPropagation()}>
-              {slides.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className={`ws-dot ${i === slideIdx ? 'active' : ''}`}
-                  onClick={() => setSlideIdx(i)}
-                  aria-label={`Go to slide ${i + 1}`}
-                />
-              ))}
-            </div>
+            {!isInstaPost && (
+              <div className="ws-slide-dots" onClick={(e) => e.stopPropagation()}>
+                {slides.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`ws-dot ${i === slideIdx ? 'active' : ''}`}
+                    onClick={() => setSlideIdx(i)}
+                    aria-label={`Go to slide ${i + 1}`}
+                  />
+                ))}
+              </div>
+            )}
           </>
         ) : (
           <img
@@ -232,26 +312,35 @@ function WorkCard({
           />
         )}
 
-        {/* Top-Left Format Badge */}
-        <span className="ws-badge">
-          {slides ? (
-            <>
-              <Layers size={12} /> {slideIdx + 1}/{slides.length}
-              <span className="ws-mobile-counter">
-                {' '}· {index + 1}/{total}
-              </span>
-            </>
-          ) : (
-            <>
-              {item.format?.toUpperCase() || item.type}
-              <span className="ws-mobile-counter">
-                {' '}· {index + 1}/{total}
-              </span>
-            </>
-          )}
-        </span>
+        {/* Top-Left Format / Reels / YouTube / Carousel Counter Badge */}
+        {(!isInstaPost || slides) && (
+          <span className="ws-badge">
+            {isInstaReel ? (
+              'Reels'
+            ) : isYouTubeVideo ? (
+              <>
+                <YouTubeIcon />
+                YouTube
+              </>
+            ) : slides ? (
+              <>
+                <Layers size={12} /> {slideIdx + 1}/{slides.length}
+                <span className="ws-mobile-counter">
+                  {' '}· {index + 1}/{total}
+                </span>
+              </>
+            ) : (
+              <>
+                {item.format?.toUpperCase() || item.type}
+                <span className="ws-mobile-counter">
+                  {' '}· {index + 1}/{total}
+                </span>
+              </>
+            )}
+          </span>
+        )}
 
-        {/* Top-Right Quick Action */}
+        {/* Top-Right Mute / Expand */}
         <div className="ws-top-right">
           {isVideo && !failed ? (
             <button
@@ -263,62 +352,301 @@ function WorkCard({
               {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
             </button>
           ) : (
-            <span className="ws-icon-btn" aria-hidden="true">
-              <Maximize2 size={14} />
-            </span>
-          )}
-        </div>
-
-        {/* Mobile Floating Action Rail */}
-        <div className="ws-mobile-actions" onClick={(e) => e.stopPropagation()}>
-          {isVideo && !failed && (
             <button
               type="button"
-              className="ws-act-btn"
-              onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+              className="ws-icon-btn"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpen(slideIdx);
+              }}
+              aria-label="Open fullscreen view"
             >
-              {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
-              <span>{isMuted ? 'Sound' : 'Mute'}</span>
+              <Maximize2 size={14} />
             </button>
           )}
-          <button
-            type="button"
-            className="ws-act-btn"
-            onClick={() => onOpen(slideIdx)}
-            aria-label="Fullscreen view"
-          >
-            <Maximize2 size={19} />
-            <span>Full</span>
-          </button>
-          <Link
-            href="/contact"
-            className="ws-act-btn is-primary"
-            aria-label="Request similar creative"
-          >
-            <Send size={18} />
-            <span>Enquire</span>
-          </Link>
         </div>
-      </div>
 
-      {/* Desktop Footer */}
-      <div className="ws-footer">
-        {hasMeta && (
-          <div className="ws-meta">
-            {item.tag && <small>{item.tag}</small>}
-            {item.title && <h3>{item.title}</h3>}
+        {/* YouTube 16:9 Live Red Progress Bar */}
+        {isYouTubeVideo && !failed && (
+          <div
+            className="yt-progress-track"
+            onClick={handleSeek}
+            role="slider"
+            aria-label="Video progress"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(progress)}
+            tabIndex={0}
+          >
+            <div className="yt-progress-fill" style={{ width: `${progress}%` }} />
           </div>
         )}
-        <button
-          type="button"
-          className="ws-cta"
-          onClick={() => onOpen(slideIdx)}
-        >
-          {isVideo ? 'Watch Full' : slides ? 'View Carousel' : 'View Design'}
-          <ArrowRight size={15} />
-        </button>
+
+        {/* Instagram Reels Overlay vs. Standard Reach Pill + Mobile Rail */}
+        {isInstaReel ? (
+          <>
+            <div className="ig-gradient" aria-hidden="true" />
+
+            <div className="ig-rail" onClick={(e) => e.stopPropagation()}>
+              {item.likes && (
+                <div className="ig-rail-item">
+                  <Heart size={22} />
+                  <span>{item.likes}</span>
+                </div>
+              )}
+              {item.views && (
+                <div className="ig-rail-item">
+                  <Eye size={22} />
+                  <span>{item.views}</span>
+                </div>
+              )}
+              {item.externalUrl && (
+                <a
+                  href={item.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ig-rail-btn"
+                  aria-label="Open on Instagram"
+                >
+                  <Send size={20} />
+                  <span>Open</span>
+                </a>
+              )}
+              <button
+                type="button"
+                className="ig-rail-btn"
+                onClick={() => onOpen(slideIdx)}
+                aria-label="Watch fullscreen"
+              >
+                <Maximize2 size={19} />
+                <span>Full</span>
+              </button>
+            </div>
+
+            <div className="ig-caption">
+              <div className="ig-user">
+                <span className="ig-avatar">CP</span>
+                <strong>{handle}</strong>
+              </div>
+              {item.title && <p className="ig-title">{item.title}</p>}
+              <div className="ig-audio">
+                <Music2 size={12} />
+                <span>{item.audio || item.tag || 'Original Campaign Audio'}</span>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            {isStandardCard && hasReach && (
+              <div className="ws-reach-pill" aria-label="Campaign reach">
+                {item.views && (
+                  <span>
+                    <Eye size={13} /> {item.views}
+                  </span>
+                )}
+                {item.likes && (
+                  <span>
+                    <Heart size={13} /> {item.likes}
+                  </span>
+                )}
+              </div>
+            )}
+
+            <div className="ws-mobile-actions" onClick={(e) => e.stopPropagation()}>
+              {isVideo && !failed && (
+                <button
+                  type="button"
+                  className="ws-act-btn"
+                  onClick={toggleMute}
+                  aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                >
+                  {isMuted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                  <span>{isMuted ? 'Sound' : 'Mute'}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="ws-act-btn"
+                onClick={() => onOpen(slideIdx)}
+                aria-label="Fullscreen view"
+              >
+                <Maximize2 size={19} />
+                <span>Full</span>
+              </button>
+              <Link
+                href="/contact"
+                className="ws-act-btn is-primary"
+                aria-label="Request similar creative"
+              >
+                <Send size={18} />
+                <span>Enquire</span>
+              </Link>
+            </div>
+          </>
+        )}
       </div>
+
+      {/* YOUTUBE 16:9 CHANNEL FOOTER */}
+      {isYouTubeVideo && (
+        <div className="yt-footer">
+          <div className="yt-channel">
+            <span className="yt-avatar" aria-hidden="true">CP</span>
+            <div className="yt-meta">
+              <h4>{item.title || item.tag || `Campaign Film ${index + 1}`}</h4>
+              <p>
+                <span>{item.channel || 'Clearby Political'}</span>
+                {item.views && <span> · {item.views} views</span>}
+                {item.likes && <span> · {item.likes} likes</span>}
+              </p>
+            </div>
+          </div>
+
+          <div className="yt-actions">
+            <button
+              type="button"
+              className="yt-watch-btn"
+              onClick={() => onOpen(slideIdx)}
+            >
+              Watch Full
+              <ArrowRight size={14} />
+            </button>
+            {item.externalUrl && (
+              <a
+                href={item.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="yt-ext-btn"
+                aria-label={`Open ${item.title || 'video'} on YouTube`}
+              >
+                <ExternalLink size={14} />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* INSTAGRAM FEED POST FOOTER (4:5 Posts & Carousels) */}
+      {isInstaPost && (
+        <div className="igp-footer">
+          <div className="igp-actions" onClick={(e) => e.stopPropagation()}>
+            <div className="igp-actions-left">
+              <button
+                type="button"
+                className={`igp-icon-btn ${liked ? 'is-liked' : ''}`}
+                onClick={() => setLiked((prev) => !prev)}
+                aria-pressed={liked}
+                aria-label={liked ? 'Unlike post' : 'Like post'}
+              >
+                <Heart size={20} fill={liked ? 'currentColor' : 'none'} />
+              </button>
+              <button
+                type="button"
+                className="igp-icon-btn"
+                onClick={() => onOpen(slideIdx)}
+                aria-label="Inspect post"
+              >
+                <MessageCircle size={20} />
+              </button>
+              {item.externalUrl ? (
+                <a
+                  href={item.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="igp-icon-btn"
+                  aria-label="Open original post"
+                >
+                  <Send size={19} />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="igp-icon-btn"
+                  onClick={() => onOpen(slideIdx)}
+                  aria-label="Share or view fullscreen"
+                >
+                  <Send size={19} />
+                </button>
+              )}
+            </div>
+
+            {slides && (
+              <div className="igp-dots">
+                {slides.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`igp-dot ${i === slideIdx ? 'active' : ''}`}
+                    onClick={() => setSlideIdx(i)}
+                    aria-label={`Go to slide ${i + 1}`}
+                  />
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              className={`igp-icon-btn ${saved ? 'is-saved' : ''}`}
+              onClick={() => setSaved((prev) => !prev)}
+              aria-pressed={saved}
+              aria-label={saved ? 'Unsave post' : 'Save post'}
+            >
+              <Bookmark size={20} fill={saved ? 'currentColor' : 'none'} />
+            </button>
+          </div>
+
+          <div className="igp-caption">
+            {item.likes && <p className="igp-likes">{item.likes} likes</p>}
+            {item.title && (
+              <p className="igp-text">
+                <strong>{handle}</strong> {item.title}
+              </p>
+            )}
+            <button
+              type="button"
+              className="igp-view-btn"
+              onClick={() => onOpen(slideIdx)}
+            >
+              {slides ? `View All ${slides.length} Slides` : 'View Design'}
+              <ArrowRight size={13} />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* STANDARD FOOTER (Banners & Fallback Items) */}
+      {isStandardCard && (
+        <div className="ws-footer">
+          {hasMeta && (
+            <div className="ws-meta">
+              {item.tag && <small>{item.tag}</small>}
+              {item.title && <h3>{item.title}</h3>}
+            </div>
+          )}
+
+          <div className="ws-footer-actions">
+            <button
+              type="button"
+              className="ws-cta"
+              onClick={() => onOpen(slideIdx)}
+            >
+              {isVideo ? 'Watch Full' : slides ? 'View Carousel' : 'View Design'}
+              <ArrowRight size={15} />
+            </button>
+
+            {item.externalUrl && (
+              <a
+                href={item.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ws-ext-link"
+                aria-label={`Open ${item.title || 'post'} on ${item.platform || 'social media'}`}
+              >
+                <ExternalLink size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
     </article>
   );
 }
